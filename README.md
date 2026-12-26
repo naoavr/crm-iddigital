@@ -1,26 +1,40 @@
 # CRM web design
 
-CRM em português para uma empresa de web design: painel com gráficos, agenda, oportunidades, propostas, projetos, invoices, clientes e renovações.
+CRM em português para uma empresa de web design, em PHP e SQLite3, para instalar no seu próprio alojamento. Inclui painel com gráficos, agenda, oportunidades, propostas, projetos, invoices, clientes, renovações, e-mails, vários utilizadores e atualização a partir do GitHub.
 
-Todo o código está em `index.html`, sem instalação nem dependências a compilar. O tipo de letra Inter vem do Google Fonts.
+## O que o alojamento precisa
 
-## Onde funciona
+- PHP 7.4 ou superior, com as extensões `sqlite3`, `zip`, `mbstring`, `openssl` e `curl`
+- HTTPS ativo
+- Permissão para o PHP escrever na pasta do CRM
 
-- **No Claude:** o CRM guarda e lê os dados na base de dados do artefacto do Claude. É aí que deve ser usado no dia a dia.
-- **Fora do Claude** (ficheiro aberto no browser, GitHub Pages ou outro alojamento): só funciona o modo "Ver com dados de exemplo", e nada fica guardado. Para o usar a sério fora do Claude, é preciso ligá-lo a outra base de dados e juntar um início de sessão.
+Não precisa de MySQL, Composer nem linha de comandos.
 
-## Dados
+## Instalar
 
-Este repositório tem apenas código. Os registos dos clientes não estão aqui, e os nomes que aparecem no modo de exemplo são inventados.
+1. [Descarregue o código](https://github.com/naoavr/crm-iddigital/archive/HEAD.zip) e descompacte-o.
+2. Envie `index.php` e a pasta `app` para uma pasta do seu alojamento, por exemplo `crm`. Inclua o ficheiro `app/.htaccess`, que alguns programas escondem.
+3. Abra logo esse endereço no browser e crie a conta de administrador. Até o fazer, quem abrir o endereço primeiro pode criá-la.
+4. Em **Definições** (ícone no canto superior direito), preencha o envio de e-mails com os dados SMTP do seu serviço e crie contas para a equipa.
+
+Num servidor Nginx, que ignora o `.htaccess`, bloqueie a pasta dos dados: `location ^~ /crm/dados/ { deny all; }`. As definições avisam se a pasta estiver acessível.
+
+## Atualizar
+
+O CRM procura versões novas no GitHub e avisa o administrador no ícone das definições. A atualização começa quando o administrador carrega em **Atualizar**. O CRM:
+
+1. descarrega e verifica a versão nova;
+2. guarda em `dados/copias` a base de dados, a configuração e o código atual (ficam as últimas 5 cópias);
+3. troca `index.php` e a pasta `app`.
+
+A pasta `dados`, com os clientes, os utilizadores e a configuração, nunca é substituída. Alterações feitas à mão dentro de `app` perdem-se: faça-as no GitHub.
+
+O repositório tem de estar público para as atualizações funcionarem.
+
+## Cópias e problemas
+
+- **Cópia de segurança:** Definições, "Descarregar cópia". Guarde também `dados/config.php`.
+- **Voltar atrás:** apague a pasta `app` e copie para o lugar dela a que está em `dados/copias/<data>/app`, juntamente com o `index.php`. Só reponha a base de dados se for preciso, porque perde o que registou depois da cópia.
+- **Palavra-passe perdida:** crie o ficheiro `dados/repor.txt` com o e-mail na primeira linha e a nova palavra-passe na segunda, e abra o CRM. O ficheiro é apagado a seguir.
 
 As invoices servem para pedir e controlar pagamentos e não substituem o documento fiscal.
-
-## Atualizações
-
-O GitHub é a origem do código. Cada alteração entra primeiro neste repositório e só depois é publicada no CRM do Claude, no mesmo endereço. O CRM não vai buscar o código ao GitHub sozinho: a publicação é um passo à parte, pedido ao Claude.
-
-Uma atualização substitui apenas o `index.html`. Ficam como estavam:
-
-- os registos (clientes, oportunidades, propostas, projetos, invoices, renovações e contactos);
-- a configuração da instalação, em "Dados da empresa";
-- as preferências de cada computador, como o tipo de gráficos e a aplicação de e-mail.

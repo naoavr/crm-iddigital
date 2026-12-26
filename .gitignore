@@ -1,0 +1,6 @@
+# Dados e configuração de cada instalação: nunca entram no repositório
+/dados/
+/app.novo/
+*.sqlite
+*.sqlite-*
+*.csv

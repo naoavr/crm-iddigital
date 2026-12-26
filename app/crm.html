@@ -111,6 +111,7 @@ h1{font-size:18px;line-height:1.3;margin:0;font-weight:600;overflow-wrap:anywher
 .head p{color:var(--soft)}.head p:empty{display:none}.head>.row{margin-left:auto}
 .crumb{display:flex;gap:8px;align-items:center}.crumb .txt{padding:0;font-size:18px}
 .head label{display:flex;gap:8px;align-items:center;font-weight:400;color:var(--soft)}.head label select{width:auto;margin:0}
+#conta{color:inherit;height:44px;border-radius:5px}#conta:hover{background:var(--field)}
 .ico{display:grid;place-items:center;width:44px;padding:0;border-color:transparent;background:none;position:relative}
 #note{margin-inline:calc(-1*clamp(14px,1.6vw,24px));padding:6px clamp(14px,1.6vw,24px);background:var(--tint)}
 #note>div{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between}
@@ -123,7 +124,7 @@ nav a em{font-style:normal;margin-left:auto;font-size:13.5px;font-variant-numeri
 .srch{position:relative;flex:1;max-width:420px;margin-right:auto}.srch svg{position:absolute;left:12px;top:13px;color:var(--soft);pointer-events:none}.srch input{padding-left:38px}
 #res{position:absolute;top:calc(100% + 4px);left:0;width:max(100%,min(340px,calc(100vw - 28px)));background:var(--card);border:1px solid var(--edge);border-radius:6px;box-shadow:0 12px 34px #0b1f3030;max-height:60vh;overflow:auto;padding:4px}
 #res button{display:block;width:100%;border:0;text-align:left;font-weight:500}#res small{display:block;color:var(--soft);font-weight:400;font-size:14px}#res p{padding:10px 12px;color:var(--soft)}
-#bell i{position:absolute;top:3px;right:1px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#c2331f;color:#fff;font:600 13px/19px Inter,sans-serif}
+#bell i,#conta i{position:absolute;top:3px;right:1px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#c2331f;color:#fff;font:600 13px/19px Inter,sans-serif}
 .dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:16px}
 .w{border:1px solid var(--line);border-radius:5px;background:var(--card);display:flex;flex-direction:column;margin:0!important}
 .w>div:first-child{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;padding:8px 10px 8px 16px;border-bottom:1px solid var(--line);min-height:61px}
@@ -152,7 +153,7 @@ body:not(.wide) nav a:hover span,body:not(.wide) nav a:focus-visible span{opacit
 <header id="side"><div class="top"><b><svg width="36" height="36" viewBox="0 0 24 24" role="img" aria-label="CRM web design"><rect width="24" height="24" rx="6" fill="#1f7ae5"/><path d="M6 8h12M6 12h7v5H6zM16 12h2v5h-2z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span>CRM web design</span></b></div>
 <nav id="nav" aria-label="Secções"></nav></header>
 <div><div id="bar"><div class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5"/></svg><input id="busca" type="search" placeholder="Procurar em tudo" aria-label="Procurar em tudo" autocomplete="off"><div id="res" hidden></div></div>
-<button data-a="quick" id="add">Novo</button><button class="ico" id="bell" data-a="hoje" aria-label="Assuntos de hoje"></button></div>
+<button data-a="quick" id="add">Novo</button><button class="ico" id="bell" data-a="hoje" aria-label="Assuntos de hoje"></button><a class="ico" id="conta" href="?r=definicoes" aria-label="Definições" title="Definições" hidden><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></a></div>
 <main><div id="note" role="status" hidden></div><div id="main"><p style="padding-top:24px">A abrir os dados…</p></div></main></div>
 <div id="tip" hidden></div>
 <dialog id="dlg" aria-label="Formulário"></dialog>
@@ -227,7 +228,7 @@ async function put(c,o,isNew){
 }
 async function tryTwice(f){try{return await f()}catch(e){if(e?.code!=='unavailable')throw e;await new Promise(r=>setTimeout(r,600+Math.random()*600));return f()}}
 function fail(e){
-  const m={quota_exceeded:'O espaço de dados está cheio. Apague registos antigos.',resource_exhausted:'Demasiadas alterações seguidas. Espere um momento e repita.',invalid_argument:'Não foi possível guardar. Confirme que tem permissão para editar.'};
+  const m={quota_exceeded:'O espaço de dados está cheio. Apague registos antigos.',resource_exhausted:'Demasiadas alterações seguidas. Espere um momento e repita.',sessao:'A sessão terminou. Entre num separador novo e repita.',numero_usado:'Esse número já foi usado por outra pessoa. Escolha outro.',nao_existe:'Este registo já foi apagado por outra pessoa.',invalid_argument:'Não foi possível guardar. Confirme que tem permissão para editar.'};
   toast(m[e?.code]||'Não foi possível guardar. Verifique a ligação e repita.');
 }
 async function del(items){
@@ -244,7 +245,7 @@ let tt;function toast(m,act){const t=$('#toast');clearTimeout(tt);t.textContent=
 function note(m,btn){const n=$('#note');n.hidden=!m;if(m)n.innerHTML='<div><span>'+esc(m)+'</span>'+(btn||'')+'</div>'}
 function status(){
   if(demo)note('Dados de exemplo inventados. Nada do que fizer aqui fica guardado.','<button data-a="sair">Sair do exemplo</button>');
-  else if(dead)note('Os dados não estão disponíveis nesta vista. Abra o CRM em claude.ai com a sessão iniciada.');
+  else if(dead)note('Os dados não estão disponíveis. Entre no CRM com a sua conta.');
   else note('');
 }
 async function boot(){
@@ -547,8 +548,8 @@ function htmlDoc(p,c){const t=totais(p),k=S.clientes.get(p.cliente)||{},e=emp(),
 const ent=e=>`<b>${esc(e.nome)}</b>`+[e.contacto,e.morada,e.nif&&'NIF '+e.nif,e.email,e.telefone].filter(Boolean).map(x=>'<br>'+esc(x)).join('');
 
 /* ---------- e-mail: prepara a mensagem e abre-a no serviço de e-mail ---------- */
-const APPS={app:'Aplicação de e-mail',gmail:'Gmail',outlook:'Outlook'};
-let appMail='app';try{appMail=APPS[localStorage.getItem('crm-email')]?localStorage.getItem('crm-email'):'app'}catch{}
+const APPS={...(self.CRM?.email?{crm:'Enviar pelo CRM'}:{}),app:'Aplicação de e-mail',gmail:'Gmail',outlook:'Outlook'};
+let appMail=Object.keys(APPS)[0];try{if(APPS[localStorage.getItem('crm-email')])appMail=localStorage.getItem('crm-email')}catch{}
 function modelos(c,o){
   const k=c==='clientes'?o:S.clientes.get(o.cliente)||{},ola='Olá'+(k.contacto?' '+k.contacto.split(' ')[0]:'')+',\n\n',fim='\n\nCom os melhores cumprimentos,\n'+(emp().nome||''),m=(n,a,t)=>({n,a,t:ola+t+fim});
   if(c==='propostas')return[m('Enviar proposta',`Proposta ${o.numero}: ${o.titulo}`,'Segue a proposta que combinámos.\n\n'+textoDoc(o,c)+'\n\nSe tiver alguma dúvida ou quiser ajustar algo, basta responder a este e-mail.'),m('Pedir resposta',`Proposta ${o.numero}: ${o.titulo}`,`Queria saber se já teve oportunidade de ver a proposta ${o.numero}${o.validade?', válida até '+dl_(o.validade):''}. Fico ao dispor para qualquer esclarecimento.`)];
@@ -558,25 +559,36 @@ function modelos(c,o){
 }
 function abrirEmail(c,o){
   const M=modelos(c,o),cid=c==='clientes'?o.id:o.cliente,k=S.clientes.get(cid)||{};form=null;
-  show(`<div class="box"><h2>Escrever e-mail</h2><p class="sub">O CRM prepara a mensagem. O envio é feito no seu serviço de e-mail.</p><div class="grid"><label>Modelo<select id="e-mod">${M.map((m,i)=>`<option value="${i}">${m.n}</option>`).join('')}</select></label><label>Abrir em<select id="e-app">${opts(Object.entries(APPS),appMail)}</select></label><label class="full">Para<input id="e-para" type="email" value="${esc(k.email)}" placeholder="Este cliente ainda não tem e-mail"></label><label class="full">Assunto<input id="e-ass"></label><label class="full">Mensagem<textarea id="e-txt" style="min-height:240px"></textarea></label></div><p class="err" id="e-err" role="alert"></p><div class="foot"><button data-a="fechar">Cancelar</button><button id="e-cop">Copiar mensagem</button><a class="lnk pri" id="e-ir" target="_blank" rel="noopener"></a></div><div id="e-conf"></div></div>`);
+  show(`<div class="box"><h2>Escrever e-mail</h2><p class="sub">${APPS.crm?'Envie daqui ou abra a mensagem no seu serviço de e-mail.':'O CRM prepara a mensagem. O envio é feito no seu serviço de e-mail.'}</p><div class="grid"><label>Modelo<select id="e-mod">${M.map((m,i)=>`<option value="${i}">${m.n}</option>`).join('')}</select></label><label>${APPS.crm?'Enviar ou abrir em':'Abrir em'}<select id="e-app">${opts(Object.entries(APPS),appMail)}</select></label><label class="full">Para<input id="e-para" type="email" value="${esc(k.email)}" placeholder="Este cliente ainda não tem e-mail"></label><label class="full">Assunto<input id="e-ass"></label><label class="full">Mensagem<textarea id="e-txt" style="min-height:240px"></textarea></label></div><p class="err" id="e-err" role="alert"></p><div class="foot"><button data-a="fechar">Cancelar</button><button id="e-cop">Copiar mensagem</button><a class="lnk pri" id="e-ir" target="_blank" rel="noopener"></a></div><div id="e-conf"></div></div>`);
   const E=x=>$('#e-'+x),liga=()=>{const p=E('para').value.trim(),a=E('ass').value,t=E('txt').value.replace(/\r?\n/g,'\r\n'),u=encodeURIComponent;
     E('ir').href=appMail==='gmail'?`https://mail.google.com/mail/?view=cm&fs=1&to=${u(p)}&su=${u(a)}&body=${u(t)}`:appMail==='outlook'?`https://outlook.office.com/mail/deeplink/compose?to=${u(p)}&subject=${u(a)}&body=${u(t)}`:`mailto:${u(p).replace(/%40/g,'@')}?subject=${u(a)}&body=${u(t)}`;
-    E('ir').target=appMail==='app'?'':'_blank';E('ir').textContent=appMail==='app'?'Abrir no e-mail':'Abrir no '+APPS[appMail];E('err').textContent=E('ir').href.length>(appMail==='app'?1900:7500)?'A mensagem é longa e pode abrir cortada. Use "Copiar mensagem" para garantir o texto todo.':''};
+    E('ir').target=appMail==='app'||appMail==='crm'?'':'_blank';E('ir').textContent=appMail==='crm'?'Enviar':appMail==='app'?'Abrir no e-mail':'Abrir no '+APPS[appMail];E('err').textContent=appMail!=='crm'&&E('ir').href.length>(appMail==='app'?1900:7500)?'A mensagem é longa e pode abrir cortada. Use "Copiar mensagem" para garantir o texto todo.':''};
   const usa=()=>{const m=M[+E('mod').value];E('ass').value=m.a;E('txt').value=m.t;liga()};
   E('mod').onchange=usa;E('app').onchange=()=>{appMail=E('app').value;try{localStorage.setItem('crm-email',appMail)}catch{}liga()};
   for(const x of['para','ass','txt'])E(x).oninput=liga;
   E('cop').onclick=async()=>{try{await navigator.clipboard.writeText(E('txt').value);toast('Mensagem copiada.')}catch{toast('O browser não deixou copiar.')}};
   E('ir').onclick=e=>{if(!E('para').value.trim()||!E('para').checkValidity()){e.preventDefault();E('err').textContent='Falta um endereço de e-mail válido.';E('para').focus();return}
-    const ass=E('ass').value.trim()||'Sem assunto';setTimeout(()=>confirmar(c,o,cid,ass),50)};
+    const ass=E('ass').value.trim()||'Sem assunto';if(appMail==='crm'){e.preventDefault();enviarJa(c,o,cid,ass);return}setTimeout(()=>confirmar(c,o,cid,ass),50)};
   usa();
 }
+let aEnviar=false;
+async function enviarJa(c,o,cid,ass){
+  if(aEnviar)return;if(demo){toast('No exemplo, nenhum e-mail é enviado.');return}
+  const b=$('#e-ir');aEnviar=true;b.textContent='A enviar…';
+  try{await self.CRM.enviar($('#e-para').value.trim(),ass,$('#e-txt').value)}
+  catch(e){if($('#e-err')){$('#e-ir').textContent='Enviar';$('#e-err').textContent=e?.message||(e?.code==='sessao'?'A sessão terminou. Entre num separador novo e repita.':'Não há confirmação de que o e-mail saiu. Veja a cópia na sua caixa de correio antes de repetir.')}return}
+  finally{aEnviar=false}
+  await registarEnvio(c,o,cid,ass)}
 function confirmar(c,o,cid,ass){
   const muda=(c==='propostas'||c==='invoices')&&S[c].get(o.id)?.estado==='Rascunho';
   $('#e-conf').innerHTML=`<p style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">Se o e-mail não abriu, copie a mensagem e cole-a no seu serviço de e-mail. Depois de enviar, confirme aqui: fica no histórico do cliente${muda?` e a ${COLS[c].um} passa a Enviada`:''}.</p><div class="foot"><button class="pri" id="e-sim">Já enviei, registar</button></div>`;$('#e-sim').scrollIntoView({block:'nearest'});
-  $('#e-sim').onclick=async()=>{closeDlg();
+  $('#e-sim').onclick=()=>registarEnvio(c,o,cid,ass);
+}
+async function registarEnvio(c,o,cid,ass){
+  const muda=(c==='propostas'||c==='invoices')&&S[c].get(o.id)?.estado==='Rascunho';closeDlg();
     if(!await put('contactos',{id:uid(),texto:'E-mail enviado: '+ass,cliente:cid,meio:'E-mail',dia:today()},true))return;
     if(muda){if(!await put(c,{id:o.id,estado:'Enviada'}))return;if(c==='propostas')await sincronizar({...S.propostas.get(o.id)})}
-    toast('Registado no histórico.')};
+    toast(appMail==='crm'?'E-mail enviado e registado no histórico.':'Registado no histórico.');
 }
 async function baixar(filename,data){try{await dl.save({filename,data});toast('Ficheiro pronto.')}catch(e){if(e?.code!=='declined')toast('Não foi possível descarregar o ficheiro.')}}
 const CSV=['nome','contacto','email','telefone','nif','site','morada','origem','notas'];
@@ -642,6 +654,9 @@ document.addEventListener('drop',e=>{const c=e.target.closest?.('.col');if(!c||!
 document.addEventListener('dragend',()=>{dr=null;dragging=false;document.querySelectorAll('.over,.drag').forEach(x=>x.classList.remove('over','drag'));if(late){late=false;draw()}});
 addEventListener('hashchange',rota);
 addEventListener('claude:export',e=>{if(view==='clientes'&&!cli)e.detail.setRows('table',all('clientes').map(c=>Object.fromEntries(CSV.map(k=>[k,c[k]||'']))))});
+
+/* Instalação em PHP: definições e aviso de versão nova */
+if(self.CRM){$('#conta').hidden=false;if(self.CRM.admin)self.CRM.novaVersao().then(v=>{if(v){$('#conta').insertAdjacentHTML('beforeend','<i>1</i>');$('#conta').setAttribute('aria-label',$('#conta').title='Definições: há uma versão nova')}}).catch(()=>{})}
 
 /* Uma versão nova da página repõe a vista e o formulário a meio */
 const hot=self.claude?.hot;

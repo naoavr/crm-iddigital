@@ -1,0 +1,7 @@
+{
+  "versao": "1.0.0",
+  "php": "7.4.0",
+  "notas": [
+    "Primeira versão completa em PHP e SQLite3."
+  ]
+}

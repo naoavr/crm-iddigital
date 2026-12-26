@@ -1,0 +1,22 @@
+:root{color-scheme:light dark;--bg:light-dark(#f5f7f9,#141b23);--card:light-dark(#fff,#1a222c);--ink:light-dark(#12344d,#e6edf4);--soft:light-dark(#566b7d,#9fb0c0);--line:light-dark(#c6d0d9,#435263);--acc:light-dark(#12344d,#2f74d0);--link:light-dark(#2459c4,#8fb8ff);--bad:light-dark(#b42318,#ff9d92);--badbg:light-dark(#fdecea,#43211f);--ok:light-dark(#0c6b53,#7fd6b8);--okbg:light-dark(#e3f5ef,#17392f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+main{width:min(440px,100% - 32px);margin:clamp(24px,8vh,90px) auto}
+.larga main{width:min(760px,100% - 32px);margin-top:32px}
+h1{font-size:24px;line-height:1.25;margin:0 0 18px;font-weight:600}
+h2{font-size:18px;margin:0 0 6px;font-weight:600}
+p{margin:0 0 12px}a{color:var(--link)}ul{margin:0 0 12px;padding-left:20px}
+form,section{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px}
+section{margin-bottom:18px;gap:10px}section form{border:0;padding:0}section p{margin:0}
+label{display:block;font-weight:500;font-size:15px}
+input,select{display:block;width:100%;min-height:44px;margin-top:5px;padding:9px 12px;font:inherit;font-weight:400;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink)}
+label.cx{display:flex;gap:10px;align-items:center;font-weight:400}label.cx input{width:20px;height:20px;min-height:0;margin:0;flex:none}
+button,.bt{font:inherit;font-weight:500;min-height:44px;padding:9px 16px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink);cursor:pointer;justify-self:start;text-decoration:none;display:inline-block}
+.pri{background:var(--acc);border-color:var(--acc);color:#fff}button:disabled{opacity:.6}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.linha{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.linha form{display:flex;gap:8px;align-items:center}.linha input{margin:0;width:200px}
+.pessoa{border-top:1px solid var(--line);padding-top:10px}
+.erro,.ok{padding:10px 14px;border-radius:5px}.erro{background:var(--badbg);color:var(--bad)}.ok{background:var(--okbg);color:var(--ok)}
+.sub{color:var(--soft);font-size:15px}[hidden]{display:none!important}
