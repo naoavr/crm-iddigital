@@ -19,6 +19,14 @@ Não precisa de MySQL, Composer nem linha de comandos.
 
 Num servidor Nginx, que ignora o `.htaccess`, bloqueie a pasta dos dados: `location ^~ /crm/dados/ { deny all; }`. As definições avisam se a pasta estiver acessível.
 
+## Clientes, pessoas e tarefas
+
+Um cliente é uma empresa ou um particular. Uma empresa tem um contacto principal e as pessoas que juntar. Nos projetos, cada tarefa fica com a sua equipa ou com uma pessoa designada pelo cliente. As oportunidades, propostas, projetos e invoices também podem ter uma pessoa designada, que recebe os e-mails.
+
+## Dados demo
+
+Em Definições, "Criar dados demo" junta clientes e trabalhos inventados para experimentar o CRM. "Retirar dados demo" apaga-os sem tocar nos seus registos, depois de guardar uma cópia dos dados.
+
 ## Atualizar
 
 O CRM procura versões novas no GitHub e avisa o administrador no ícone das definições. A atualização começa quando o administrador carrega em **Atualizar**. O CRM:

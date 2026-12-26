@@ -92,6 +92,8 @@ form .foot{position:sticky;bottom:0;background:var(--bg);border-top:1px solid va
 .lines{display:grid;gap:8px;margin-top:8px}
 .line{display:grid;grid-template-columns:minmax(0,1fr) 74px 116px 44px;gap:6px}
 .line.t{grid-template-columns:minmax(0,1fr) 44px}
+.line.p{grid-template-columns:repeat(4,minmax(0,1fr)) 44px}.line.t select{width:190px;flex:none}
+.pes{padding:12px 6px;display:grid;gap:2px;justify-items:start}.pes small{color:var(--soft);font-size:14px}.pes .txt{padding:4px 0;text-align:left}
 .line button{padding:0;border-color:transparent;background:none;color:var(--soft)}
 .total{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}.total b{font-size:21px;font-weight:600;color:var(--ink)}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px;margin:0}dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
@@ -102,7 +104,7 @@ section+section{margin-top:34px}
 @media(max-width:1100px){.two{grid-template-columns:minmax(0,1fr);gap:34px}}
 @media(max-width:700px){.figs{grid-template-columns:1fr 1fr}.figs a{padding:14px}.figs a:nth-child(odd){border-left:0}.figs a:nth-child(n+3){border-top:1px solid var(--line)}
 .item{grid-template-columns:minmax(0,1fr) auto}.item .when{grid-column:1/-1}}
-@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.line{grid-template-columns:minmax(0,1fr) 88px 44px;padding-bottom:8px;border-bottom:1px solid var(--line)}.line>:first-child{grid-column:1/-1}.line.t>:first-child{grid-column:auto}.line.t{border:0;padding:0}.board{grid-auto-columns:82%}.find{width:100%}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.line{grid-template-columns:minmax(0,1fr) 88px 44px;padding-bottom:8px;border-bottom:1px solid var(--line)}.line>:first-child{grid-column:1/-1}.line.t>:first-child{grid-column:auto}.line.t{border:0;padding:0}.line.t .row{flex-wrap:wrap!important}.line.t .row [data-k=t]{flex:1}.line.t select{width:calc(100% - 28px);margin-left:28px}.line.p{grid-template-columns:minmax(0,1fr) 44px}.line.p>input{grid-column:1/-1}.line.p>:first-child{grid-column:1}.line.p>button{grid-column:2;grid-row:1}.board{grid-auto-columns:82%}.find{width:100%}
 .stack thead{display:none}.stack tr{display:grid;padding:10px 14px;border-top:1px solid var(--line)}.stack tr:first-child{border:0}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em;text-align:left}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--soft)}.stack td:first-child{padding-left:0}.stack td:first-child::before{content:none}.stack td:empty{display:none}}
 
 main{padding:0 clamp(14px,1.6vw,24px) 80px}
@@ -188,11 +190,11 @@ const ICO={invoices:'M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6',painel:'
 const av=n=>`<span class="av" aria-hidden="true">${esc(String(n||'?').split(/\s+/).filter(w=>/^[\p{L}\d]/u.test(w)&&w.length>2).slice(0,2).map(w=>w[0]).join('').toUpperCase()||String(n||'?')[0])}</span>`;
 const cl=id=>`<span class="cl">${av(nomeCli(id))}${esc(nomeCli(id))}</span>`;
 const COLS={
-clientes:{um:'cliente',novo:'Novo cliente',nome:'nome',f:[['nome','Empresa ou nome','text',{req:1}],['contacto','Pessoa de contacto','text'],['email','E-mail','email'],['telefone','Telefone','tel'],['nif','NIF','text'],['site','Site atual','text'],['origem','Como nos conheceu','text',{sug:['Recomendação','Google','Instagram','LinkedIn','Evento']}],['morada','Morada','text'],['notas','Notas','area']]},
-oportunidades:{um:'oportunidade',novo:'Nova oportunidade',nome:'titulo',f:[['titulo','O que o cliente procura','text',{req:1}],['cliente','Cliente','cliente',{req:1}],['tipo','Tipo de trabalho','sel',{o:TIPOS}],['valor','Valor estimado, sem IVA (€)','num'],['etapa','Etapa','sel',{o:ETAPAS}],['proximo','Próximo passo','text'],['data','Data do próximo passo','date'],['criado','Data de entrada','date'],['fechado','Data em que fechou','date'],['notas','Notas','area']]},
-propostas:{um:'proposta',novo:'Nova proposta',nome:'titulo',f:[['titulo','Título','text',{req:1}],['cliente','Cliente','cliente',{req:1}],['numero','Número','text',{req:1}],['oportunidade','Oportunidade ligada','oport'],['linhas','Linhas da proposta','linhas'],['iva','IVA (%)','num'],['validade','Válida até','date'],['estado','Estado','sel',{o:ESTADOS}],['notas','Condições','area']]},
-invoices:{um:'invoice',novo:'Nova invoice',nome:'titulo',f:[['titulo','Título','text',{req:1}],['cliente','Cliente','cliente',{req:1}],['numero','Número','text',{req:1}],['estado','Estado','sel',{o:ESTINV}],['linhas','Linhas da invoice','linhas'],['iva','IVA (%)','num'],['emissao','Data de emissão','date',{req:1}],['vencimento','Data de vencimento','date'],['pago','Data de pagamento','date'],['notas','Notas','area']]},
-projetos:{um:'projeto',novo:'Novo projeto',nome:'nome',f:[['nome','Nome do projeto','text',{req:1}],['cliente','Cliente','cliente',{req:1}],['fase','Fase','sel',{o:FASES}],['valor','Valor, sem IVA (€)','num'],['inicio','Início','date'],['prazo','Prazo de entrega','date'],['url','Endereço do site','text'],['tarefas','Tarefas','tarefas'],['notas','Notas','area']]},
+clientes:{um:'cliente',novo:'Novo cliente',nome:'nome',f:[['tipo','Tipo de cliente','sel',{o:['Empresa','Particular']}],['nome','Nome da empresa ou da pessoa','text',{req:1}],['contacto','Pessoa de contacto principal','text'],['email','E-mail','email'],['telefone','Telefone','tel'],['pessoas','Outras pessoas na empresa','pessoas'],['nif','NIF','text'],['site','Site atual','text'],['origem','Como nos conheceu','text',{sug:['Recomendação','Google','Instagram','LinkedIn','Evento']}],['morada','Morada','text'],['notas','Notas','area']]},
+oportunidades:{um:'oportunidade',novo:'Nova oportunidade',nome:'titulo',f:[['titulo','O que o cliente procura','text',{req:1}],['cliente','Cliente','cliente',{req:1}],['pessoa','Pessoa designada pelo cliente','pessoa'],['tipo','Tipo de trabalho','sel',{o:TIPOS}],['valor','Valor estimado, sem IVA (€)','num'],['etapa','Etapa','sel',{o:ETAPAS}],['proximo','Próximo passo','text'],['data','Data do próximo passo','date'],['criado','Data de entrada','date'],['fechado','Data em que fechou','date'],['notas','Notas','area']]},
+propostas:{um:'proposta',novo:'Nova proposta',nome:'titulo',f:[['titulo','Título','text',{req:1}],['cliente','Cliente','cliente',{req:1}],['pessoa','Pessoa designada pelo cliente','pessoa'],['numero','Número','text',{req:1}],['oportunidade','Oportunidade ligada','oport'],['linhas','Linhas da proposta','linhas'],['iva','IVA (%)','num'],['validade','Válida até','date'],['estado','Estado','sel',{o:ESTADOS}],['notas','Condições','area']]},
+invoices:{um:'invoice',novo:'Nova invoice',nome:'titulo',f:[['titulo','Título','text',{req:1}],['cliente','Cliente','cliente',{req:1}],['pessoa','Pessoa designada pelo cliente','pessoa'],['numero','Número','text',{req:1}],['estado','Estado','sel',{o:ESTINV}],['linhas','Linhas da invoice','linhas'],['iva','IVA (%)','num'],['emissao','Data de emissão','date',{req:1}],['vencimento','Data de vencimento','date'],['pago','Data de pagamento','date'],['notas','Notas','area']]},
+projetos:{um:'projeto',novo:'Novo projeto',nome:'nome',f:[['nome','Nome do projeto','text',{req:1}],['cliente','Cliente','cliente',{req:1}],['pessoa','Pessoa designada pelo cliente','pessoa'],['fase','Fase','sel',{o:FASES}],['valor','Valor, sem IVA (€)','num'],['inicio','Início','date'],['prazo','Prazo de entrega','date'],['url','Endereço do site','text'],['tarefas','Tarefas','tarefas'],['notas','Notas','area']]},
 renovacoes:{um:'renovação',novo:'Nova renovação',nome:'nome',f:[['nome','Serviço','text',{req:1,sug:['Domínio','Alojamento','Manutenção','Certificado SSL','E-mail profissional']}],['cliente','Cliente','cliente',{req:1}],['valor','Valor por período, sem IVA (€)','num'],['periodo','Periodicidade','sel',{o:['Mensal','Trimestral','Anual']}],['proxima','Próxima renovação','date',{req:1}],['notas','Notas','area']]},
 contactos:{um:'registo',novo:'Registar contacto',nome:'texto',f:[['texto','O que ficou falado','area',{req:1}],['cliente','Cliente','cliente',{req:1}],['meio','Meio','sel',{o:['Telefone','E-mail','Reunião','WhatsApp','Outro']}],['dia','Data','date',{req:1}]]},
 // registo único, com id "dados": aparece no topo das propostas e invoices
@@ -205,6 +207,12 @@ const S={};for(const c in COLS)S[c]=new Map();
 let db=null,dl=null,demo=false,ready=false,readOnly=false,dead=false,view='painel',cli=null,form=null,verFechadas=false,verPublicados=false;
 const busca={invoices:'',propostas:'',clientes:'',oportunidades:''};
 const all=c=>[...S[c].values()];
+// Um cliente sem tipo é anterior à versão 1.1 e conta como empresa
+const particular=c=>c?.tipo==='Particular';
+const pessoasDe=c=>!c||particular(c)?[]:[...(c.contacto?[{id:'principal',n:c.contacto,f:'Contacto principal',e:c.email,t:c.telefone}]:[]),...(c.pessoas||[])];
+const pess=(o,id=o.pessoa)=>id?pessoasDe(S.clientes.get(o.cliente)).find(p=>p.id===id):undefined;
+const com=o=>pess(o)?', com '+pess(o).n:'';
+const quemRecebe=o=>{const c=S.clientes.get(o.cliente)||{};return pess(o)||{n:particular(c)?c.nome:c.contacto,e:c.email}};
 const nomeCli=id=>S.clientes.get(id)?.nome||'Sem cliente';
 const totais=p=>{const s=round((p.linhas||[]).reduce((a,l)=>a+round((+l.q||0)*(+l.p||0)),0)),i=round(s*(+p.iva||0)/100);return{s,i,t:round(s+i)}};
 
@@ -246,6 +254,7 @@ function note(m,btn){const n=$('#note');n.hidden=!m;if(m)n.innerHTML='<div><span
 function status(){
   if(demo)note('Dados de exemplo inventados. Nada do que fizer aqui fica guardado.','<button data-a="sair">Sair do exemplo</button>');
   else if(dead)note('Os dados não estão disponíveis. Entre no CRM com a sua conta.');
+  else if(ready&&all('clientes').some(c=>c.id.startsWith('demo-')))note('Este CRM tem dados demo, que também contam nos gráficos.',self.CRM?.admin?'<a class="lnk" href="?r=definicoes#demo">Retirar dados demo</a>':'');
   else note('');
 }
 async function boot(){
@@ -261,34 +270,17 @@ async function boot(){
     if(demo)real[c]=m;else S[c]=m;
     if(!q.metadata.fromCache)got.add(c);
     if(got.size===Object.keys(COLS).length&&!ready){ready=true;clearTimeout(slow);if(!demo)status()}
-    if(ready&&!demo)draw();
+    if(ready&&!demo){status();draw()}
   },()=>{clearTimeout(slow);dead=true;db=null;status();draw()});
 }
 let real={};
 
 /* ---------- exemplo (só em memória) ---------- */
-function entrarDemo(){
+async function entrarDemo(){
+  let R;try{R=await self.CRM.demo()}catch{toast('Não foi possível abrir o exemplo.');return}
   real={...S};demo=true;for(const c in COLS)S[c]=new Map();
-  const a=(c,id,o)=>S[c].set(id,{id,...o});
-  [['c1','Padaria Moinho Velho','Teresa Lopes','Recomendação'],['c2','Clínica Dentária Foz','Rui Matos','Google'],['c3','Atelier Linha Norte','Inês Prata','Instagram'],['c4','Quinta do Carvalhal','Paulo Seixas','Evento'],['c5','Oficina Duas Rodas','Marta Reis','Recomendação']].forEach(([i,n,p,o])=>a('clientes',i,{nome:n,contacto:p,email:low(p).replace(' ','.')+'@example.com',telefone:'',origem:o,criado:today()}));
-  [['o1','Loja online para encomendas','c1','Loja online',4200,'Negociação','Ligar a fechar condições',0],['o2','Redesign do site da clínica','c2','Redesign',2800,'Proposta enviada','Confirmar receção da proposta',-2],['o3','Portefólio com área de clientes','c3','Site institucional',1900,'Reunião','Reunião de briefing',3],['o4','Reservas de provas de vinho','c4','Aplicação web',6500,'Novo contacto','Enviar questionário inicial',1],['o5','Site da oficina','c5','Site institucional',1450,'Ganho','',null]].forEach(([i,t,c,k,v,e,p,d])=>a('oportunidades',i,{titulo:t,cliente:c,tipo:k,valor:v,etapa:e,proximo:p,data:d==null?'':day(d)}));
-  const mes=(n,d)=>{const x=new Date();return iso(new Date(x.getFullYear(),x.getMonth()-n,n?d:Math.min(d,x.getDate())))};
-  [['c6','Estúdio de Yoga Raiz','Recomendação'],['c7','Hotel Miradouro','Google'],['c8','Livraria Página Solta','LinkedIn'],['c9','Clube de Ténis do Parque','Recomendação']].forEach(([i,n,o])=>a('clientes',i,{nome:n,origem:o,criado:today()}));
-  [['c6','Site do estúdio',1600,5,4,1],['c7','Site com reservas',5200,5,3,1],['c8','Loja de livros',3900,4,3,0],['c9','Site do clube',2400,4,2,1],['c6','Campanha de SEO',950,3,2,1],['c1','Página de Natal',1100,2,1,1],['c7','Versão em inglês',1800,2,1,0],['c9','Marcação de campos',3400,1,1,1],['c8','Newsletter',700,1,0,0]].forEach(([c,t,v,m1,m2,g],i)=>a('oportunidades','h'+i,{titulo:t,cliente:c,tipo:'Outro',valor:v,etapa:g?'Ganho':'Perdido',proximo:'',data:'',criado:mes(m1,6),fechado:mes(m2,20)}));
-  [['o1',1],['o2',1],['o3',0],['o4',0],['o5',1]].forEach(([i,m])=>S.oportunidades.get(i).criado=mes(m,10));S.oportunidades.get('o5').fechado=mes(0,2);
-  const y=today().slice(0,4);
-  [['c7','Site com reservas',5200,'Aceite'],['c9','Marcação de campos',3400,'Aceite'],['c8','Loja de livros',3900,'Recusada'],['c5','Site da oficina',1450,'Aceite']].forEach(([c,t,v,e],i)=>a('propostas','q'+i,{titulo:t,cliente:c,numero:y+'-0'+(10+i),oportunidade:'',linhas:[{d:t,q:1,p:v}],iva:23,validade:'',estado:e,notas:''}));
-  a('propostas','p1',{titulo:'Redesign do site da clínica',cliente:'c2',numero:y+'-001',oportunidade:'o2',linhas:[{d:'Design de 6 páginas',q:1,p:1200},{d:'Desenvolvimento em WordPress',q:1,p:1400},{d:'Formação',q:2,p:100}],iva:23,validade:day(8),estado:'Enviada',notas:'50% na adjudicação e 50% na publicação.'});
-  a('propostas','p2',{titulo:'Loja online para encomendas',cliente:'c1',numero:y+'-002',oportunidade:'o1',linhas:[{d:'Loja online até 80 produtos',q:1,p:4200}],iva:23,validade:day(15),estado:'Rascunho',notas:''});
-  const tk=n=>TAREFAS.map((t,i)=>({t,ok:i<n}));
-  a('projetos','j1',{nome:'Site da oficina',cliente:'c5',fase:'Desenvolvimento',valor:1450,inicio:day(-20),prazo:day(6),url:'',tarefas:tk(4)});
-  a('projetos','j2',{nome:'Landing page de vindimas',cliente:'c4',fase:'Design',valor:900,inicio:day(-6),prazo:day(19),url:'',tarefas:tk(2)});
-  a('projetos','j3',{nome:'Marcação de campos',cliente:'c9',fase:'Revisão',valor:3400,inicio:day(-28),prazo:day(11),url:'',tarefas:tk(6)});
-  a('renovacoes','r1',{nome:'Domínio',cliente:'c2',valor:25,periodo:'Anual',proxima:day(9)});
-  a('renovacoes','r2',{nome:'Manutenção',cliente:'c3',valor:60,periodo:'Mensal',proxima:day(4)});
-  a('empresa','dados',{nome:'Estúdio Exemplo',email:'ola@example.com',notas:'Pagamento por transferência.'});
-  [['c6','Site do estúdio',1600,'Paga',4,24],['c7','Site com reservas, 1.ª parte',2600,'Paga',3,22],['c7','Site com reservas, 2.ª parte',2600,'Paga',2,15],['c9','Site do clube',2400,'Paga',1,18],['c9','Marcação de campos, 50%',1700,'Enviada',0,0],['c5','Site da oficina, 50%',725,'Enviada',1,5],['c4','Landing page, 50%',450,'Rascunho',0,0]].forEach(([c,t,v,e,m,d],i)=>a('invoices','i'+i,{titulo:t,cliente:c,numero:'INV-'+y+'-'+String(i+1).padStart(3,'0'),linhas:[{d:t,q:1,p:v}],iva:23,emissao:m?mes(m,d>14?d-14:1):today(),vencimento:e==='Enviada'&&!m?day(12):m?(e==='Enviada'?day(-3):mes(m,d)):day(15),pago:e==='Paga'?mes(m,d):'',estado:e,notas:''}));
-  a('contactos','n1',{texto:'Quer manter o logótipo e simplificar a marcação de consultas.',cliente:'c2',meio:'Reunião',dia:day(-5)});
+  for(const[c,id,o]of R)S[c].set(id,{id,...o});
+  S.empresa.set('dados',{id:'dados',nome:'Estúdio Exemplo',email:'ola@example.com',notas:'Pagamento por transferência.'});
   cli=null;status();draw();
 }
 function sairDemo(){demo=false;for(const c in COLS)S[c]=real[c]||new Map();cli=null;closeDlg();status();draw()}
@@ -303,7 +295,7 @@ const plural=(n,a,b)=>n+' '+(n===1?a:b);
 
 function agenda(){
   const lim=day(14),L=[];
-  for(const o of all('oportunidades'))if(ABERTAS.includes(o.etapa)&&o.data)L.push([o.data,'oportunidades',o.id,o.proximo||'Dar seguimento',nomeCli(o.cliente)+', '+o.titulo,o.valor]);
+  for(const o of all('oportunidades'))if(ABERTAS.includes(o.etapa)&&o.data)L.push([o.data,'oportunidades',o.id,o.proximo||'Dar seguimento',nomeCli(o.cliente)+com(o)+', '+o.titulo,o.valor]);
   for(const p of all('projetos'))if(p.fase!=='Publicado'&&p.prazo)L.push([p.prazo,'projetos',p.id,'Entregar '+p.nome,nomeCli(p.cliente)+', fase '+p.fase,p.valor]);
   for(const p of all('propostas'))if(p.estado==='Enviada'&&p.validade)L.push([p.validade,'propostas',p.id,'Proposta '+p.numero+' expira',nomeCli(p.cliente)+', '+p.titulo,totais(p).s]);
   for(const i of all('invoices'))if(i.estado==='Enviada'&&i.vencimento)L.push([i.vencimento,'invoices',i.id,'Receber invoice '+i.numero,nomeCli(i.cliente)+', '+i.titulo,totais(i).t]);
@@ -368,13 +360,15 @@ function graficos(){
     e.innerHTML=(w.s.some(x=>x.v.some(y=>y>0))?G[k](w,Math.max(200,larg)):`<p class="none">${w.vz}</p>`)+(w.nota?`<p class="sub">${w.nota}</p>`:'')}
 }
 let lw=0;const roP=new ResizeObserver(()=>{const w=$('#main').clientWidth;if(w!==lw){lw=w;graficos()}});roP.observe($('#main'));
+// Tarefas por fazer que dependem de uma pessoa do cliente
+const doCliente=p=>p.fase==='Publicado'?[]:(p.tarefas||[]).filter(t=>!t.ok&&pess(p,t.r)).map(t=>({t:t.t,p:pess(p,t.r),j:p}));
 const V={
 painel(){
   if(!temDados())return V.hoje();
   return cab('Painel','',`<label>Gráficos mensais <select id="meses"><option value="6" ${meses===6?'selected':''}>Últimos 6 meses</option><option value="12" ${meses===12?'selected':''}>Últimos 12 meses</option></select></label>`)
   +`<div class="dash">${widgets().map(w=>`<section class="w"><div><h2>${w.t}</h2><select id="tw-${w.id}" data-tipo="${w.id}" aria-label="Tipo de gráfico: ${w.t}">${[...w.ty].map(k=>`<option value="${k}" ${(tipoW[w.id]||w.ty[0])===k?'selected':''}>${TW[k]}</option>`).join('')}</select></div><div class="plot" data-w="${w.id}"></div></section>`).join('')}</div>`},
 hoje(){
-  if(!temDados())return cab(view==='painel'?'Painel':'Hoje','','')+vazio('Comece por um cliente','Depois junte a oportunidade, envie a proposta e, quando for aceite, crie o projeto num clique. Os prazos e seguimentos aparecem aqui por ordem de data.',novoB('clientes')+'<button data-a="demo">Ver com dados de exemplo</button><button data-a="importar">Importar clientes (CSV)</button>');
+  if(!temDados())return cab(view==='painel'?'Painel':'Hoje','','')+vazio('Comece por um cliente','Depois junte a oportunidade, envie a proposta e, quando for aceite, crie o projeto num clique. Os prazos e seguimentos aparecem aqui por ordem de data.',novoB('clientes')+'<button data-a="demo">Ver com dados de exemplo</button><button data-a="importar">Importar clientes (CSV)</button>'+(self.CRM?.admin?'<a class="lnk" href="?r=definicoes#demo">Criar dados demo</a>':''));
   const ag=agenda(),t=today(),ja=ag.filter(x=>x[0]<=t).length,ab=all('oportunidades').filter(o=>ABERTAS.includes(o.etapa));
   const soma=ab.reduce((s,o)=>s+(+o.valor||0),0),env=all('propostas').filter(p=>p.estado==='Enviada'),pj=all('projetos').filter(p=>p.fase!=='Publicado');
   const rec=soma$(all('invoices').filter(i=>i.estado==='Enviada'),i=>totais(i).t);
@@ -387,11 +381,11 @@ oportunidades(){
   const q=low(busca.oportunidades),L=all('oportunidades').filter(o=>low(o.titulo+' '+nomeCli(o.cliente)).includes(q));
   const h=cab('Oportunidades','Arraste entre etapas ou mude a etapa no próprio cartão.',(S.oportunidades.size?procura('oportunidades')+`<button data-a="fechadas">${verFechadas?'Esconder fechadas':'Mostrar ganhas e perdidas'}</button>`:'')+novoB('oportunidades'));
   if(!S.oportunidades.size)return h+vazio('Ainda não há oportunidades','Registe cada pedido de site ou loja que lhe chega, mesmo antes de haver orçamento.',novoB('oportunidades'));
-  return h+quadro(verFechadas?ETAPAS:ABERTAS,L,'oportunidades','etapa',o=>`${cl(o.cliente)}<span class="mid"><span class="amt">${eur(o.valor)}</span>${ABERTAS.includes(o.etapa)&&o.data?quando(o.data):''}</span>${ABERTAS.includes(o.etapa)&&o.proximo?`<span class="sub">${esc(o.proximo)}</span>`:''}${o.etapa==='Ganho'?projBtn(o,'oportunidades'):''}`)},
+  return h+quadro(verFechadas?ETAPAS:ABERTAS,L,'oportunidades','etapa',o=>`${cl(o.cliente)}<span class="mid"><span class="amt">${eur(o.valor)}</span>${ABERTAS.includes(o.etapa)&&o.data?quando(o.data):''}</span>${ABERTAS.includes(o.etapa)&&o.proximo?`<span class="sub">${esc(o.proximo+com(o))}</span>`:''}${o.etapa==='Ganho'?projBtn(o,'oportunidades'):''}`)},
 projetos(){
   const h=cab('Projetos','Do briefing à publicação.',(all('projetos').some(p=>p.fase==='Publicado')?`<button data-a="publicados">${verPublicados?'Esconder publicados':'Mostrar publicados'}</button>`:'')+novoB('projetos'));
   if(!S.projetos.size)return h+vazio('Ainda não há projetos','Cada projeto novo traz uma lista de tarefas habitual de web design, que pode alterar.',novoB('projetos'));
-  return h+quadro(verPublicados?FASES:FASES.slice(0,4),all('projetos'),'projetos','fase',p=>{const t=p.tarefas||[],n=t.filter(x=>x.ok).length;return`${cl(p.cliente)}${t.length?`<div class="meter"><i style="width:${n/t.length*100}%"></i></div>`:''}<span class="mid"><span class="sub">${t.length?`${n} de ${t.length} tarefas`:''}</span>${p.prazo&&p.fase!=='Publicado'?quando(p.prazo):''}</span>`})},
+  return h+quadro(verPublicados?FASES:FASES.slice(0,4),all('projetos'),'projetos','fase',p=>{const t=p.tarefas||[],n=t.filter(x=>x.ok).length;return`${cl(p.cliente)}${t.length?`<div class="meter"><i style="width:${n/t.length*100}%"></i></div>`:''}<span class="mid"><span class="sub">${t.length?`${n} de ${t.length} tarefas`:''}</span>${p.prazo&&p.fase!=='Publicado'?quando(p.prazo):''}</span>${doCliente(p).slice(0,1).map(x=>`<span class="sub">${esc(x.p.n)}: ${esc(x.t)}</span>`).join('')}`})},
 propostas(){
   const q=low(busca.propostas),L=all('propostas').filter(p=>low(p.numero+' '+p.titulo+' '+nomeCli(p.cliente)+' '+p.estado).includes(q)).sort((a,b)=>String(b.numero).localeCompare(String(a.numero),'pt',{numeric:true}));
   const h=cab('Propostas','Orçamentos com linhas e IVA, prontos a enviar.',(S.propostas.size?procura('propostas'):'')+novoB('propostas'));
@@ -405,10 +399,10 @@ invoices(){
   return h+tab(['Invoice','Cliente','Estado','Vence','Total com IVA',''],L.map(i=>[`<button class="txt" data-a="abrir" data-c="invoices" data-id="${esc(i.id)}">${esc(i.numero)} ${esc(i.titulo)}</button>`,esc(nomeCli(i.cliente)),`<span class="tag t-${esc(estInv(i))}">${esc(estInv(i))}</span>`,i.estado==='Paga'?'Paga a '+dt(i.pago):dt(i.vencimento),eur(totais(i).t),i.estado==='Enviada'?`<button data-a="paga" data-id="${esc(i.id)}">Marcar paga</button>`:'']))},
 clientes(){
   if(cli&&S.clientes.has(cli))return ficha(S.clientes.get(cli));
-  const q=low(busca.clientes),L=all('clientes').filter(c=>low([c.nome,c.contacto,c.email,c.telefone,c.nif,c.site].join(' ')).includes(q)).sort((a,b)=>String(a.nome).localeCompare(String(b.nome),'pt'));
+  const q=low(busca.clientes),L=all('clientes').filter(c=>low([c.nome,c.contacto,c.email,c.telefone,c.nif,c.site,c.tipo,...pessoasDe(c).flatMap(p=>[p.n,p.e])].join(' ')).includes(q)).sort((a,b)=>String(a.nome).localeCompare(String(b.nome),'pt'));
   const h=cab('Clientes',S.clientes.size?plural(S.clientes.size,'cliente','clientes'):'',(S.clientes.size?procura('clientes')+(dl?'<button data-a="exportar">Exportar CSV</button>':''):'')+'<button data-a="importar">Importar CSV</button>'+novoB('clientes'));
   if(!S.clientes.size)return h+vazio('Ainda não há clientes','Adicione um a um ou importe um ficheiro CSV com colunas como nome, e-mail, telefone e NIF.',novoB('clientes'));
-  return h+tab(['Cliente','Contacto','E-mail','Telefone','Em aberto'],L.map(c=>[`<span class="cel">${av(c.nome)}<button class="txt" data-a="abrir" data-c="clientes" data-id="${esc(c.id)}">${esc(c.nome)}</button></span>`,esc(c.contacto),esc(c.email),esc(c.telefone),eur(all('oportunidades').filter(o=>o.cliente===c.id&&ABERTAS.includes(o.etapa)).reduce((s,o)=>s+(+o.valor||0),0))]))},
+  return h+tab(['Cliente','Contacto','E-mail','Telefone','Em aberto'],L.map(c=>[`<span class="cel">${av(c.nome)}<button class="txt" data-a="abrir" data-c="clientes" data-id="${esc(c.id)}">${esc(c.nome)}</button></span>`,particular(c)?'<span class="tag">Particular</span>':esc(c.contacto)+(c.pessoas?.length?` <span class="sub">e mais ${c.pessoas.length}</span>`:''),esc(c.email),esc(c.telefone),eur(all('oportunidades').filter(o=>o.cliente===c.id&&ABERTAS.includes(o.etapa)).reduce((s,o)=>s+(+o.valor||0),0))]))},
 renovacoes(){
   const L=all('renovacoes').sort((a,b)=>a.proxima<b.proxima?-1:1),h=cab('Renovações','Domínios, alojamento e manutenção que se repetem.',novoB('renovacoes'));
   if(!L.length)return h+vazio('Ainda não há renovações','Registe os domínios e contratos de manutenção para nunca deixar passar uma data.',novoB('renovacoes'));
@@ -420,15 +414,18 @@ const tab=(H,R,nc=4)=>R.length?`<div class="tbl"><table class="stack"><thead><tr
 const quadro=(E,L,c,k,corpo)=>`<div class="board">${E.map(e=>{const X=L.filter(o=>o[k]===e).sort((a,b)=>String(a.data||a.prazo||'9')<String(b.data||b.prazo||'9')?-1:1);return`<section class="col" style="margin:0" data-col="${e}" data-c="${c}"><header><h3>${e}</h3><span>${X.length}</span><span>${X.length?eur(X.reduce((s,o)=>s+(+o.valor||0),0)):''}</span></header>${X.map(o=>`<article class="card" draggable="true" data-c="${c}" data-id="${esc(o.id)}"><button class="ttl" data-a="abrir" data-c="${c}" data-id="${esc(o.id)}">${esc(o[COLS[c].nome])}</button>${corpo(o)}<select aria-label="Mudar ${k}" id="m-${esc(o.id)}" data-move="${c}" data-id="${esc(o.id)}">${(c==='projetos'?FASES:ETAPAS).map(x=>`<option ${x===e?'selected':''}>${x}</option>`).join('')}</select></article>`).join('')}</section>`}).join('')}</div>`;
 const jaProj=(o,c)=>all('projetos').some(p=>c==='oportunidades'?p.oportunidade===o.id:p.proposta===o.id||(o.oportunidade&&p.oportunidade===o.oportunidade));
 const projBtn=(o,c)=>jaProj(o,c)?'<span class="tag feito">Projeto criado</span>':`<button type="button" class="pri" data-a="criarproj" data-c="${c}" data-id="${esc(o.id)}">Criar projeto</button>`;
+function pessoasFicha(c,J){
+  const P=pessoasDe(c),T=J.flatMap(doCliente);if(particular(c))return'';
+  return`<section><h2>Pessoas na empresa</h2>${P.length?`<ul class="list">${P.map(p=>`<li class="pes"><strong>${esc(p.n)}</strong><small>${esc(p.f)}</small>${p.e?`<a href="mailto:${esc(p.e)}">${esc(p.e)}</a>`:''}${p.t?`<a href="tel:${esc(String(p.t).replace(/[^\d+]/g,''))}">${esc(p.t)}</a>`:''}${T.filter(x=>x.p.id===p.id).map(x=>`<button class="txt" data-a="abrir" data-c="projetos" data-id="${esc(x.j.id)}">Por fazer: ${esc(x.t)} (${esc(x.j.nome)})</button>`).join('')}</li>`).join('')}</ul>`:'<p class="sub">Junte as pessoas da empresa em "Editar" para lhes designar tarefas.</p>'}</section>`}
 function ficha(c){
   const de=k=>all(k).filter(o=>o.cliente===c.id),x=`data-cli="${esc(c.id)}"`;
   const bloco=(k,t,f)=>{const L=de(k);return`<section><div class="row" style="justify-content:space-between"><h2 style="margin:0">${t}</h2>${novoB(k,'txt',x)}</div>${L.length?`<ul class="list">${L.map(o=>`<li><button class="item" style="grid-template-columns:minmax(0,1fr) auto" data-a="abrir" data-c="${k}" data-id="${esc(o.id)}">${f(o)}</button></li>`).join('')}</ul>`:'<p class="sub">Nada registado.</p>'}</section>`};
   const li=(a,b,v)=>`<span><strong>${esc(a)}</strong><small>${esc(b)}</small></span><span class="amt">${v}</span>`;
   const url=/^https?:\/\//i.test(c.site||'')?c.site:c.site?'https://'+c.site:'';
-  const D=[['Contacto',esc(c.contacto)],['E-mail',c.email?`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:''],['Telefone',c.telefone?`<a href="tel:${esc(String(c.telefone).replace(/[^\d+]/g,''))}">${esc(c.telefone)}</a>`:''],['NIF',esc(c.nif)],['Site',url?`<a href="${esc(url.replace(/^http:/i,'https:'))}" target="_blank" rel="noopener">${esc(c.site)}</a>`:''],['Morada',esc(c.morada)],['Origem',esc(c.origem)],['Notas',esc(c.notas)]].filter(d=>d[1]);
+  const D=[['Tipo',particular(c)?'Particular':'Empresa'],['Contacto',particular(c)?'':esc(c.contacto)],['E-mail',c.email?`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:''],['Telefone',c.telefone?`<a href="tel:${esc(String(c.telefone).replace(/[^\d+]/g,''))}">${esc(c.telefone)}</a>`:''],['NIF',esc(c.nif)],['Site',url?`<a href="${esc(url.replace(/^http:/i,'https:'))}" target="_blank" rel="noopener">${esc(c.site)}</a>`:''],['Morada',esc(c.morada)],['Origem',esc(c.origem)],['Notas',esc(c.notas)]].filter(d=>d[1]);
   return`${cab(esc(c.nome),'',`<button data-a="editar" data-c="clientes" data-id="${esc(c.id)}">Editar</button><button data-a="email" data-c="clientes" data-id="${esc(c.id)}">Escrever e-mail</button>`+novoB('contactos','pri',x),'<button class="txt" data-a="voltar">Clientes</button><span aria-hidden="true">›</span>')}
   <div class="two"><div>${bloco('oportunidades','Oportunidades',o=>li(o.titulo,o.etapa,eur(o.valor)))}${bloco('propostas','Propostas',p=>li(p.numero+' '+p.titulo,p.estado,eur(totais(p).t)))}${bloco('invoices','Invoices',i=>li(i.numero+' '+i.titulo,estInv(i),eur(totais(i).t)))}${bloco('projetos','Projetos',p=>li(p.nome,p.fase,p.prazo?dt(p.prazo):''))}${bloco('renovacoes','Renovações',r=>li(r.nome,'Próxima a '+dt(r.proxima),eur(r.valor)))}</div>
-  <div><section><h2>Dados</h2>${D.length?`<dl>${D.map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join('')}</dl>`:'<p class="sub">Só o nome está preenchido.</p>'}</section>
+  <div><section><h2>Dados</h2>${D.length?`<dl>${D.map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join('')}</dl>`:''}</section>${pessoasFicha(c,de('projetos'))}
   <section><h2>Histórico de contactos</h2>${de('contactos').length?`<ul class="list">${de('contactos').sort((a,b)=>a.dia<b.dia?1:-1).map(n=>`<li><button class="item" style="grid-template-columns:minmax(0,1fr)" data-a="abrir" data-c="contactos" data-id="${esc(n.id)}"><span><small>${dt(n.dia)}, ${esc(n.meio)}</small><span style="display:block;white-space:pre-wrap;overflow-wrap:anywhere">${esc(n.texto)}</span></span></button></li>`).join('')}</ul>`:'<p class="sub">Registe chamadas e reuniões para toda a equipa saber o que ficou combinado.</p>'}</section></div></div>`;
 }
 const conta=k=>k==='hoje'?agenda().filter(x=>x[0]<=today()).length:k==='painel'?0:all(k).filter(o=>k==='oportunidades'?ABERTAS.includes(o.etapa):k==='projetos'?o.fase!=='Publicado':k==='invoices'?o.estado==='Enviada':k==='propostas'?o.estado==='Enviada'||o.estado==='Rascunho':1).length;
@@ -458,18 +455,20 @@ function abrirForm(c,o={},isNew=true,extra={}){
   if(c!=='clientes'&&c!=='empresa'&&!S.clientes.size){toast('Crie primeiro o cliente.');abrirForm('clientes');return}
   form={c,id:c==='empresa'?'dados':isNew?uid():o.id,isNew,base:o,extra};
   const campo=([k,l,t,p={}])=>{const v=o[k],id='f-'+k,r=p.req?'required':'';let h;
-    if(t==='area')return`<label class="full">${l}<textarea id="${id}" name="${k}" ${r}>${esc(v)}</textarea></label>`;
+    if(t==='area')return`<label class="full" data-f="${k}">${l}<textarea id="${id}" name="${k}" ${r}>${esc(v)}</textarea></label>`;
     if(t==='sel')h=`<select id="${id}" name="${k}">${opts(p.o.map(x=>[x,x]),v)}</select>`;
     else if(t==='cliente')h=`<select id="${id}" name="${k}" required>${opts(all('clientes').sort((a,b)=>String(a.nome).localeCompare(String(b.nome),'pt')).map(x=>[x.id,x.nome]),v,'Escolher cliente')}</select>`;
     else if(t==='oport')h=`<select id="${id}" name="${k}">${opts(all('oportunidades').map(x=>[x.id,nomeCli(x.cliente)+': '+x.titulo]),v,'Nenhuma')}</select>`;
     else if(t==='linhas')return`<div class="full"><b class="lab">${l}</b><div class="sub">Descrição, quantidade e preço unitário sem IVA</div><div class="lines" id="linhas">${(v?.length?v:[{}]).map(linha).join('')}</div><button type="button" class="txt" data-a="maislinha">Juntar linha</button><p class="total" id="tot"></p></div>`;
+    else if(t==='pessoa')h=`<select id="${id}" name="${k}" data-v="${esc(v)}"></select>`;
+    else if(t==='pessoas')return`<div class="full" data-f="${k}"><b class="lab">${l}</b><div class="sub">Pode designar cada pessoa para tarefas dos projetos</div><div class="lines" id="pessoas">${(v||[]).map(pessoa).join('')}</div><button type="button" class="txt" data-a="maispessoa">Juntar pessoa</button></div>`;
     else if(t==='tarefas')return`<div class="full"><b class="lab">${l}</b><div class="lines tasks" id="tarefas">${(v||[]).map(tarefa).join('')}</div><button type="button" class="txt" data-a="maistarefa">Juntar tarefa</button></div>`;
     else h=`<input id="${id}" name="${k}" type="${t==='num'?'text':t}" ${t==='num'?'inputmode="decimal"':''} ${r} ${p.sug?`list="l-${k}"`:''} value="${esc(t==='num'&&v!=null?String(v).replace('.',','):v)}">${p.sug?`<datalist id="l-${k}">${p.sug.map(s=>`<option value="${s}">`).join('')}</datalist>`:''}`;
-    return`<label>${l}${h}</label>`};
+    return`<label data-f="${k}">${l}${h}</label>`};
   show(`<form id="frm" novalidate><h2>${isNew||C.so?C.novo:esc(o[C.nome]).slice(0,120)}</h2><div class="grid">${C.f.map(campo).join('')}</div><p class="err" id="err" role="alert"></p>
   ${isNew?'':acoes(c,o)}
   <div class="foot">${isNew||C.so?'':`<button type="button" class="txt bad" data-a="apagar">Apagar</button>`}<button type="button" data-a="fechar">Cancelar</button><button class="pri" type="submit">Guardar</button></div></form>`);
-  soma();
+  soma();porPessoas();porTipo();
   if(isNew)dlg.querySelector('input,textarea')?.focus();
 }
 // botões de cada registo: enviar, copiar, imprimir e passar ao passo seguinte
@@ -482,12 +481,20 @@ function acoes(c,o){
   return h&&`<div class="row">${h}</div>`;
 }
 const linha=(l={},i)=>`<div class="line"><input id="ln-${i??uid()}" aria-label="Descrição" data-k="d" value="${esc(l.d)}"><input aria-label="Quantidade" data-k="q" inputmode="decimal" value="${esc(String(l.q??1).replace('.',','))}"><input aria-label="Preço unitário" data-k="p" inputmode="decimal" value="${esc(String(l.p??'').replace('.',','))}"><button type="button" aria-label="Tirar linha" data-a="tira">×</button></div>`;
-const tarefa=(t={})=>`<div class="line t"><div class="row" style="flex-wrap:nowrap"><input type="checkbox" aria-label="Feita" ${t.ok?'checked':''}><input aria-label="Tarefa" data-k="t" value="${esc(t.t)}"></div><button type="button" aria-label="Tirar tarefa" data-a="tira">×</button></div>`;
+const pessoa=(p={})=>`<div class="line p" data-id="${esc(p.id||uid())}"><input aria-label="Nome da pessoa" placeholder="Nome" data-k="n" value="${esc(p.n)}"><input aria-label="Função" placeholder="Função" data-k="f" value="${esc(p.f)}"><input type="email" aria-label="E-mail da pessoa" placeholder="E-mail" data-k="e" value="${esc(p.e)}"><input type="tel" aria-label="Telefone da pessoa" placeholder="Telefone" data-k="t" value="${esc(p.t)}"><button type="button" aria-label="Tirar pessoa" data-a="tira">×</button></div>`;
+const lerPessoas=()=>[...dlg.querySelectorAll('#pessoas .line')].map(r=>({id:r.dataset.id,n:val(r,'n').trim(),f:val(r,'f').trim(),e:val(r,'e').trim(),t:val(r,'t').trim()})).filter(p=>p.n||p.f||p.e||p.t);
+// Preenche as listas de pessoas com as do cliente escolhido no formulário
+function porPessoas(){
+  const P=pessoasDe(S.clientes.get($('#f-cliente')?.value)).map(p=>[p.id,p.n]);
+  for(const e of dlg.querySelectorAll('#f-pessoa,[data-k=r]')){const v=e.options.length?e.value:e.dataset.v;e.innerHTML=opts(P,v,e.id?'Ninguém em especial':'Nossa equipa');(e.closest('[data-f]')||e).hidden=!P.length}
+}
+function porTipo(){if(form?.c==='clientes')for(const k of['contacto','pessoas'])dlg.querySelector(`[data-f=${k}]`).hidden=$('#f-tipo').value==='Particular'}
+const tarefa=(t={})=>`<div class="line t"><div class="row" style="flex-wrap:nowrap"><input type="checkbox" aria-label="Feita" ${t.ok?'checked':''}><input aria-label="Tarefa" data-k="t" value="${esc(t.t)}"><select data-k="r" aria-label="Quem trata da tarefa" data-v="${esc(t.r)}"></select></div><button type="button" aria-label="Tirar tarefa" data-a="tira">×</button></div>`;
 const val=(r,k)=>r.querySelector(`[data-k=${k}]`).value;
 const lerLinhas=()=>[...dlg.querySelectorAll('#linhas .line')].map(r=>({d:val(r,'d').trim(),q:num(val(r,'q')),p:num(val(r,'p'))})).filter(l=>l.d||l.p);
-const lerTarefas=()=>[...dlg.querySelectorAll('#tarefas .line')].map(r=>({t:val(r,'t').trim(),ok:r.querySelector('[type=checkbox]').checked})).filter(t=>t.t);
+const lerTarefas=()=>[...dlg.querySelectorAll('#tarefas .line')].map(r=>({t:val(r,'t').trim(),ok:r.querySelector('[type=checkbox]').checked,r:val(r,'r')})).filter(t=>t.t);
 function soma(){const e=$('#tot');if(!e)return;const t=totais({linhas:lerLinhas(),iva:num($('#f-iva').value)});e.innerHTML=[t.s,t.i,t.t].some(isNaN)?'Verifique os números.':`Subtotal ${eur(t.s)}, IVA ${eur(t.i)}<br><b>${eur(t.t)}</b>`}
-function ler(){const o={};for(const[k,,t]of COLS[form.c].f)o[k]=t==='linhas'?lerLinhas():t==='tarefas'?lerTarefas():t==='num'?num($('#f-'+k).value):$('#f-'+k).value.trim();return o}
+function ler(){const o={};for(const[k,,t]of COLS[form.c].f)o[k]=t==='linhas'?lerLinhas():t==='tarefas'?lerTarefas():t==='pessoas'?lerPessoas():t==='num'?num($('#f-'+k).value):$('#f-'+k).value.trim();return o}
 async function guardar(){
   const C=COLS[form.c],o=ler(),e=$('#err');
   for(const[k,l,t,p={}]of C.f){const el=$('#f-'+k);let m='';
@@ -496,6 +503,8 @@ async function guardar(){
     else if(el&&!el.checkValidity())m='Valor inválido: '+l+'.';
     if(m){e.textContent=m;el?.focus();return}}
   if(o.linhas?.some(l=>!(l.q>=0)||isNaN(l.p))){e.textContent='Há uma quantidade ou um preço inválido nas linhas.';return}
+  if(o.pessoas?.some(p=>!p.n)){e.textContent='Falta o nome de uma das pessoas.';return}
+  if([...dlg.querySelectorAll('#pessoas input')].some(x=>!x.checkValidity())){e.textContent='Há um e-mail inválido nas pessoas.';return}
   if(o.numero&&all(form.c).some(p=>p.numero===o.numero&&p.id!==form.id)){e.textContent='Esse número já está a ser usado.';$('#f-numero').focus();return}
   if(form.c==='invoices'&&o.vencimento&&o.vencimento<o.emissao){e.textContent='O vencimento é anterior à emissão.';$('#f-vencimento').focus();return}
   const{c,id,isNew,base,extra}=form;
@@ -521,15 +530,15 @@ function ganho(id,antes){const o=S.oportunidades.get(id);if(o?.etapa==='Ganho'&&
 async function mover(c,id,v){const k=c==='projetos'?'fase':'etapa',o=S[c].get(id);if(!o||o[k]===v)return;const a=o[k];
   if(await put(c,{id,[k]:v})){if(c==='oportunidades'&&v==='Ganho')ganho(id,a);else toast('Passou para '+v+'.',['Anular',()=>put(c,{id,[k]:a,...(c==='oportunidades'?{fechado:o.fechado||''}:{})})])}}
 function criarProj(c,id){const o=S[c].get(id);if(!o)return;
-  abrirForm('projetos',{nome:o.titulo,cliente:o.cliente,fase:'Briefing',valor:c==='propostas'?totais(o).s:o.valor,inicio:today(),tarefas:TAREFAS.map(t=>({t,ok:false}))},true,{oportunidade:c==='propostas'?o.oportunidade||'':o.id,proposta:c==='propostas'?o.id:''})}
+  abrirForm('projetos',{nome:o.titulo,cliente:o.cliente,pessoa:o.pessoa||'',fase:'Briefing',valor:c==='propostas'?totais(o).s:o.valor,inicio:today(),tarefas:TAREFAS.map(t=>({t,ok:false}))},true,{oportunidade:c==='propostas'?o.oportunidade||'':o.id,proposta:c==='propostas'?o.id:''})}
 function novo(c,cl,mais){
   const y=today().slice(0,4),prox=(k,pre)=>pre+String(Math.max(0,...all(k).map(p=>{const m=String(p.numero);return m.startsWith(pre)&&/^\d+$/.test(m.slice(pre.length))?+m.slice(pre.length):0}))+1).padStart(3,'0');
-  const D={clientes:{},oportunidades:{etapa:ETAPAS[0],criado:today()},propostas:{numero:prox('propostas',y+'-'),iva:23,validade:day(30),estado:'Rascunho'},invoices:{numero:prox('invoices','INV-'+y+'-'),iva:23,emissao:today(),vencimento:day(15),estado:'Rascunho',notas:emp().notas||''},projetos:{fase:FASES[0],inicio:today(),tarefas:TAREFAS.map(t=>({t,ok:false}))},renovacoes:{periodo:'Anual'},contactos:{dia:today()}};
+  const D={clientes:{tipo:'Empresa'},oportunidades:{etapa:ETAPAS[0],criado:today()},propostas:{numero:prox('propostas',y+'-'),iva:23,validade:day(30),estado:'Rascunho'},invoices:{numero:prox('invoices','INV-'+y+'-'),iva:23,emissao:today(),vencimento:day(15),estado:'Rascunho',notas:emp().notas||''},projetos:{fase:FASES[0],inicio:today(),tarefas:TAREFAS.map(t=>({t,ok:false}))},renovacoes:{periodo:'Anual'},contactos:{dia:today()}};
   abrirForm(c,{...D[c],...(cl?{cliente:cl}:{}),...mais});
 }
 function criarInv(c,id){const o=S[c].get(id);if(!o)return;
   const L=c==='propostas'?(o.linhas||[]).map(l=>({...l})):[{d:c==='renovacoes'?o.nome+', renovação '+low(o.periodo):o.nome,q:1,p:+o.valor||0}];
-  novo('invoices',o.cliente,{titulo:c==='propostas'?o.titulo:o.nome,linhas:L,...(c==='propostas'?{iva:o.iva}:{})})}
+  novo('invoices',o.cliente,{titulo:c==='propostas'?o.titulo:o.nome,pessoa:o.pessoa||'',linhas:L,...(c==='propostas'?{iva:o.iva}:{})})}
 function apagar(){
   const{c,id}=form,o=S[c].get(id);if(!o)return closeDlg();
   const it=[[c,id]];if(c==='clientes')for(const k in COLS)if(k!=='clientes')for(const x of all(k))if(x.cliente===id)it.push([k,x.id]);
@@ -542,24 +551,24 @@ const dl_=s=>parse(s).toLocaleDateString('pt-PT');
 const AVISO='Este documento não serve de fatura.';
 function datasDoc(p,c){return c==='invoices'?[p.emissao&&'Emitida a '+dl_(p.emissao),p.vencimento&&'Vence a '+dl_(p.vencimento)].filter(Boolean).join(', '):p.validade?'Válida até '+dl_(p.validade):''}
 function textoDoc(p,c){const t=totais(p),k=S.clientes.get(p.cliente)||{},e=emp(),inv=c==='invoices';
-  return[`${inv?'Invoice':'Proposta'} ${p.numero}: ${p.titulo}`,datasDoc(p,c),`Cliente: ${k.nome||''}${k.nif?', NIF '+k.nif:''}`,'',...(p.linhas||[]).map(l=>`${l.d}: ${String(l.q).replace('.',',')} x ${eur(l.p)} = ${eur(round(l.q*l.p))}`),'',`Subtotal: ${eur(t.s)}`,`IVA (${String(p.iva).replace('.',',')}%): ${eur(t.i)}`,`Total: ${eur(t.t)}`,inv&&e.iban?'\nIBAN: '+e.iban:'',p.notas?'\n'+p.notas:'',inv?'\n'+AVISO:''].join('\n').replace(/\n{3,}/g,'\n\n').trim()}
+  return[`${inv?'Invoice':'Proposta'} ${p.numero}: ${p.titulo}`,datasDoc(p,c),`Cliente: ${k.nome||''}${k.nif?', NIF '+k.nif:''}${pess(p)?', ao cuidado de '+pess(p).n:''}`,'',...(p.linhas||[]).map(l=>`${l.d}: ${String(l.q).replace('.',',')} x ${eur(l.p)} = ${eur(round(l.q*l.p))}`),'',`Subtotal: ${eur(t.s)}`,`IVA (${String(p.iva).replace('.',',')}%): ${eur(t.i)}`,`Total: ${eur(t.t)}`,inv&&e.iban?'\nIBAN: '+e.iban:'',p.notas?'\n'+p.notas:'',inv?'\n'+AVISO:''].join('\n').replace(/\n{3,}/g,'\n\n').trim()}
 function htmlDoc(p,c){const t=totais(p),k=S.clientes.get(p.cliente)||{},e=emp(),inv=c==='invoices',n=inv?'Invoice':'Proposta';
-  return`<!DOCTYPE html><html lang="pt-PT"><meta charset="utf-8"><title>${n} ${esc(p.numero)}</title><style>body{font:15px/1.5 system-ui,sans-serif;max-width:760px;margin:48px auto;padding:0 24px;color:#12344d}h1{font-size:30px;line-height:1.1;margin:0 0 6px}.d{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:28px}.d small{display:block;color:#566b7d}table{width:100%;border-collapse:collapse;margin:32px 0 16px}td,th{padding:10px 0;border-bottom:1px solid #dfe5ea;text-align:right;vertical-align:top}td:first-child,th:first-child{text-align:left}.t{text-align:right}.t b{font-size:22px}pre{font:inherit;white-space:pre-wrap;margin-top:32px}</style><h1>${esc(p.titulo)}</h1><p>${n} ${esc(p.numero)}${datasDoc(p,c)?'<br>'+datasDoc(p,c):''}</p><div class="d">${e.nome?`<div><small>De</small>${ent(e)}</div>`:''}<div><small>Para</small>${ent(k)}</div></div><table><tr><th>Descrição<th>Qtd.<th>Preço<th>Valor</tr>${(p.linhas||[]).map(l=>`<tr><td>${esc(l.d)}<td>${esc(String(l.q).replace('.',','))}<td>${eur(l.p)}<td>${eur(round(l.q*l.p))}</tr>`).join('')}</table><p class="t">Subtotal ${eur(t.s)}<br>IVA ${esc(String(p.iva).replace('.',','))}% ${eur(t.i)}<br><b>Total ${eur(t.t)}</b></p>${inv&&e.iban?`<p>IBAN: <b>${esc(e.iban)}</b></p>`:''}<pre>${esc(p.notas)}</pre>${inv?`<p><small>${AVISO}</small></p>`:''}</html>`}
+  return`<!DOCTYPE html><html lang="pt-PT"><meta charset="utf-8"><title>${n} ${esc(p.numero)}</title><style>body{font:15px/1.5 system-ui,sans-serif;max-width:760px;margin:48px auto;padding:0 24px;color:#12344d}h1{font-size:30px;line-height:1.1;margin:0 0 6px}.d{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:28px}.d small{display:block;color:#566b7d}table{width:100%;border-collapse:collapse;margin:32px 0 16px}td,th{padding:10px 0;border-bottom:1px solid #dfe5ea;text-align:right;vertical-align:top}td:first-child,th:first-child{text-align:left}.t{text-align:right}.t b{font-size:22px}pre{font:inherit;white-space:pre-wrap;margin-top:32px}</style><h1>${esc(p.titulo)}</h1><p>${n} ${esc(p.numero)}${datasDoc(p,c)?'<br>'+datasDoc(p,c):''}</p><div class="d">${e.nome?`<div><small>De</small>${ent(e)}</div>`:''}<div><small>Para</small>${ent(particular(k)?{...k,contacto:''}:{...k,contacto:pess(p)?.n||k.contacto})}</div></div><table><tr><th>Descrição<th>Qtd.<th>Preço<th>Valor</tr>${(p.linhas||[]).map(l=>`<tr><td>${esc(l.d)}<td>${esc(String(l.q).replace('.',','))}<td>${eur(l.p)}<td>${eur(round(l.q*l.p))}</tr>`).join('')}</table><p class="t">Subtotal ${eur(t.s)}<br>IVA ${esc(String(p.iva).replace('.',','))}% ${eur(t.i)}<br><b>Total ${eur(t.t)}</b></p>${inv&&e.iban?`<p>IBAN: <b>${esc(e.iban)}</b></p>`:''}<pre>${esc(p.notas)}</pre>${inv?`<p><small>${AVISO}</small></p>`:''}</html>`}
 const ent=e=>`<b>${esc(e.nome)}</b>`+[e.contacto,e.morada,e.nif&&'NIF '+e.nif,e.email,e.telefone].filter(Boolean).map(x=>'<br>'+esc(x)).join('');
 
 /* ---------- e-mail: prepara a mensagem e abre-a no serviço de e-mail ---------- */
 const APPS={...(self.CRM?.email?{crm:'Enviar pelo CRM'}:{}),app:'Aplicação de e-mail',gmail:'Gmail',outlook:'Outlook'};
 let appMail=Object.keys(APPS)[0];try{if(APPS[localStorage.getItem('crm-email')])appMail=localStorage.getItem('crm-email')}catch{}
 function modelos(c,o){
-  const k=c==='clientes'?o:S.clientes.get(o.cliente)||{},ola='Olá'+(k.contacto?' '+k.contacto.split(' ')[0]:'')+',\n\n',fim='\n\nCom os melhores cumprimentos,\n'+(emp().nome||''),m=(n,a,t)=>({n,a,t:ola+t+fim});
+  const quem=quemRecebe(c==='clientes'?{cliente:o.id}:o).n,ola='Olá'+(quem?' '+quem.split(' ')[0]:'')+',\n\n',fim='\n\nCom os melhores cumprimentos,\n'+(emp().nome||''),m=(n,a,t)=>({n,a,t:ola+t+fim});
   if(c==='propostas')return[m('Enviar proposta',`Proposta ${o.numero}: ${o.titulo}`,'Segue a proposta que combinámos.\n\n'+textoDoc(o,c)+'\n\nSe tiver alguma dúvida ou quiser ajustar algo, basta responder a este e-mail.'),m('Pedir resposta',`Proposta ${o.numero}: ${o.titulo}`,`Queria saber se já teve oportunidade de ver a proposta ${o.numero}${o.validade?', válida até '+dl_(o.validade):''}. Fico ao dispor para qualquer esclarecimento.`)];
   if(c==='invoices'){const L=[m('Enviar invoice',`Invoice ${o.numero}: ${o.titulo}`,'Segue a invoice relativa ao nosso trabalho.\n\n'+textoDoc(o,c)),m('Lembrar pagamento',`Pagamento da invoice ${o.numero}`,`A invoice ${o.numero}, no valor de ${eur(totais(o).t)}, ${o.vencimento?(o.vencimento<today()?'venceu a ':'vence a ')+dl_(o.vencimento):'está por pagar'}.${emp().iban?'\n\nIBAN: '+emp().iban:''}\n\nSe o pagamento já foi feito, ignore esta mensagem.`)];return estInv(o)==='Vencida'?L.reverse():L}
   if(c==='renovacoes')return[m('Avisar da renovação',`Renovação: ${o.nome}`,`O serviço ${o.nome} renova a ${dl_(o.proxima)}, no valor de ${eur(o.valor)} mais IVA. Diga-nos se quer manter tudo como está.`)];
   return[m('Mensagem em branco','',''),m('Dar seguimento','Seguimento do nosso contacto','Queria retomar a nossa conversa sobre o site. Quando lhe dava jeito falarmos?'),m('Pedir conteúdos','Conteúdos para o site','Para avançarmos com o site, precisamos dos textos, das imagens, do logótipo e dos acessos ao domínio e ao alojamento. Pode enviar tudo em resposta a este e-mail?')];
 }
 function abrirEmail(c,o){
-  const M=modelos(c,o),cid=c==='clientes'?o.id:o.cliente,k=S.clientes.get(cid)||{};form=null;
-  show(`<div class="box"><h2>Escrever e-mail</h2><p class="sub">${APPS.crm?'Envie daqui ou abra a mensagem no seu serviço de e-mail.':'O CRM prepara a mensagem. O envio é feito no seu serviço de e-mail.'}</p><div class="grid"><label>Modelo<select id="e-mod">${M.map((m,i)=>`<option value="${i}">${m.n}</option>`).join('')}</select></label><label>${APPS.crm?'Enviar ou abrir em':'Abrir em'}<select id="e-app">${opts(Object.entries(APPS),appMail)}</select></label><label class="full">Para<input id="e-para" type="email" value="${esc(k.email)}" placeholder="Este cliente ainda não tem e-mail"></label><label class="full">Assunto<input id="e-ass"></label><label class="full">Mensagem<textarea id="e-txt" style="min-height:240px"></textarea></label></div><p class="err" id="e-err" role="alert"></p><div class="foot"><button data-a="fechar">Cancelar</button><button id="e-cop">Copiar mensagem</button><a class="lnk pri" id="e-ir" target="_blank" rel="noopener"></a></div><div id="e-conf"></div></div>`);
+  const M=modelos(c,o),cid=c==='clientes'?o.id:o.cliente,para=quemRecebe({cliente:cid,pessoa:o.pessoa}).e||S.clientes.get(cid)?.email,lista=pessoasDe(S.clientes.get(cid)).filter(p=>p.e);form=null;
+  show(`<div class="box"><h2>Escrever e-mail</h2><p class="sub">${APPS.crm?'Envie daqui ou abra a mensagem no seu serviço de e-mail.':'O CRM prepara a mensagem. O envio é feito no seu serviço de e-mail.'}</p><div class="grid"><label>Modelo<select id="e-mod">${M.map((m,i)=>`<option value="${i}">${m.n}</option>`).join('')}</select></label><label>${APPS.crm?'Enviar ou abrir em':'Abrir em'}<select id="e-app">${opts(Object.entries(APPS),appMail)}</select></label><label class="full">Para<input id="e-para" type="email" list="e-pes" value="${esc(para)}" placeholder="Este cliente ainda não tem e-mail"><datalist id="e-pes">${lista.map(p=>`<option value="${esc(p.e)}">${esc(p.n)}</option>`).join('')}</datalist></label><label class="full">Assunto<input id="e-ass"></label><label class="full">Mensagem<textarea id="e-txt" style="min-height:240px"></textarea></label></div><p class="err" id="e-err" role="alert"></p><div class="foot"><button data-a="fechar">Cancelar</button><button id="e-cop">Copiar mensagem</button><a class="lnk pri" id="e-ir" target="_blank" rel="noopener"></a></div><div id="e-conf"></div></div>`);
   const E=x=>$('#e-'+x),liga=()=>{const p=E('para').value.trim(),a=E('ass').value,t=E('txt').value.replace(/\r?\n/g,'\r\n'),u=encodeURIComponent;
     E('ir').href=appMail==='gmail'?`https://mail.google.com/mail/?view=cm&fs=1&to=${u(p)}&su=${u(a)}&body=${u(t)}`:appMail==='outlook'?`https://outlook.office.com/mail/deeplink/compose?to=${u(p)}&subject=${u(a)}&body=${u(t)}`:`mailto:${u(p).replace(/%40/g,'@')}?subject=${u(a)}&body=${u(t)}`;
     E('ir').target=appMail==='app'||appMail==='crm'?'':'_blank';E('ir').textContent=appMail==='crm'?'Enviar':appMail==='app'?'Abrir no e-mail':'Abrir no '+APPS[appMail];E('err').textContent=appMail!=='crm'&&E('ir').href.length>(appMail==='app'?1900:7500)?'A mensagem é longa e pode abrir cortada. Use "Copiar mensagem" para garantir o texto todo.':''};
@@ -591,12 +600,12 @@ async function registarEnvio(c,o,cid,ass){
     toast(appMail==='crm'?'E-mail enviado e registado no histórico.':'Registado no histórico.');
 }
 async function baixar(filename,data){try{await dl.save({filename,data});toast('Ficheiro pronto.')}catch(e){if(e?.code!=='declined')toast('Não foi possível descarregar o ficheiro.')}}
-const CSV=['nome','contacto','email','telefone','nif','site','morada','origem','notas'];
+const CSV=['tipo','nome','contacto','email','telefone','nif','site','morada','origem','notas'];
 function paraCsv(){const q=v=>{v=String(v??'');if(/^[=@\t\r]|^[+-](?![\d\s]+$)/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};return'\ufeff'+[CSV.join(';'),...all('clientes').map(c=>CSV.map(k=>q(c[k])).join(';'))].join('\r\n')}
 function lerCsv(t){t=t.replace(/^\ufeff/,'');const l1=t.split(/\r?\n/)[0],s=[';',',','\t'].sort((a,b)=>l1.split(b).length-l1.split(a).length)[0],R=[];let r=[],f='',q=false;
   for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"'&&!f)q=true;else if(c===s){r.push(f);f=''}else if(c==='\n'){r.push(f.replace(/\r$/,''));R.push(r);r=[];f=''}else f+=c}
   if(f||r.length){r.push(f.replace(/\r$/,''));R.push(r)}return R.filter(x=>x.some(y=>y.trim()))}
-const ALIAS={nome:['nome','empresa','cliente','name','company','razao social'],contacto:['contacto','pessoa','pessoa de contacto','responsavel','contact'],email:['email','e-mail','mail'],telefone:['telefone','telemovel','tel','phone'],nif:['nif','contribuinte','nipc'],site:['site','website','url'],morada:['morada','endereco','address'],origem:['origem','fonte'],notas:['notas','observacoes','obs','notes']};
+const ALIAS={tipo:['tipo','tipo de cliente'],nome:['nome','empresa','cliente','name','company','razao social'],contacto:['contacto','pessoa','pessoa de contacto','responsavel','contact'],email:['email','e-mail','mail'],telefone:['telefone','telemovel','tel','phone'],nif:['nif','contribuinte','nipc'],site:['site','website','url'],morada:['morada','endereco','address'],origem:['origem','fonte'],notas:['notas','observacoes','obs','notes']};
 function importar(){
   if(!demo&&!ready)return toast('Os dados ainda estão a abrir.');
   show(`<div class="box"><h2>Importar clientes</h2><p>Escolha um CSV exportado do Excel, Google Sheets ou de outro CRM. A primeira linha deve ter os nomes das colunas, e só a coluna do nome é obrigatória.</p><p style="margin-top:16px"><input type="file" id="fcsv" accept=".csv,text/csv" aria-label="Ficheiro CSV"></p><p id="cres" role="status" style="margin-top:12px"></p><div class="foot"><button data-a="fechar">Cancelar</button><button class="pri" id="cok" disabled>Importar</button></div></div>`);
@@ -605,7 +614,7 @@ function importar(){
     const R=lerCsv(t),h=(R.shift()||[]).map(x=>low(x).trim()),ix={};for(const k of CSV)ix[k]=h.findIndex(x=>ALIAS[k].includes(x));
     if(ix.nome<0){$('#cres').textContent='Não encontrei uma coluna chamada nome, empresa ou cliente.';return}
     const tem=new Set(all('clientes').map(c=>low(c.nome)));let dup=0;
-    for(const r of R){const o={};for(const k of CSV)o[k]=ix[k]<0?'':(r[ix[k]]||'').trim();if(!o.nome)continue;if(tem.has(low(o.nome))){dup++;continue}tem.add(low(o.nome));N.push(o)}
+    for(const r of R){const o={};for(const k of CSV)o[k]=ix[k]<0?'':(r[ix[k]]||'').trim();if(!o.nome)continue;o.tipo=low(o.tipo).startsWith('particular')?'Particular':'Empresa';if(tem.has(low(o.nome))){dup++;continue}tem.add(low(o.nome));N.push(o)}
     $('#cres').textContent=plural(N.length,'cliente novo','clientes novos')+' para importar'+(dup?', '+dup+' já existem e ficam de fora.':'.');$('#cok').disabled=!N.length};
   $('#cok').onclick=async()=>{const b=$('#cok');b.disabled=true;let n=0;for(const o of N){if($('#cres'))$('#cres').textContent=`A guardar ${n+1} de ${N.length}…`;if(!await put('clientes',{id:uid(),...o,criado:today()},true))break;n++;if(!demo)await new Promise(r=>setTimeout(r,120))}
     if(n===N.length)closeDlg();else if($('#cres'))$('#cres').textContent=`Foram guardados ${n} de ${N.length}. Escolha o mesmo ficheiro para continuar com os que faltam.`;view='clientes';location.hash='clientes';draw();toast(plural(n,'cliente importado','clientes importados')+'.')};
@@ -622,7 +631,8 @@ quick:()=>show(`<div class="box"><h2>O que quer adicionar?</h2><div class="grid"
 fechadas:()=>{verFechadas=!verFechadas;draw()},publicados:()=>{verPublicados=!verPublicados;draw()},
 criarproj:e=>criarProj(e.dataset.c,e.dataset.id),
 maislinha:()=>{$('#linhas').insertAdjacentHTML('beforeend',linha());$('#linhas').lastElementChild.querySelector('input').focus()},
-maistarefa:()=>{$('#tarefas').insertAdjacentHTML('beforeend',tarefa());$('#tarefas').lastElementChild.querySelector('[data-k=t]').focus()},
+maispessoa:()=>{$('#pessoas').insertAdjacentHTML('beforeend',pessoa());$('#pessoas').lastElementChild.querySelector('input').focus()},
+maistarefa:()=>{$('#tarefas').insertAdjacentHTML('beforeend',tarefa());porPessoas();$('#tarefas').lastElementChild.querySelector('[data-k=t]').focus()},
 tira:e=>{e.closest('.line').remove();soma()},
 email:e=>{const{c,id}=e.dataset,o={...S[c].get(id),...(form?ler():{})};
   if(form&&COLS[c].f.some(([k,,t])=>JSON.stringify(o[k]||'')!==JSON.stringify(S[c].get(id)[k]||'')&&!(t==='linhas'&&!o[k].length))){toast('Guarde primeiro as alterações.');return}abrirEmail(c,o)},
@@ -637,11 +647,12 @@ renovar:async e=>{const r=S.renovacoes.get(e.dataset.id),a=r.proxima,d=parse(a),
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a]?.(b)});
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='frm')guardar()});
 document.addEventListener('input',e=>{const q=e.target.dataset?.q;if(q){busca[q]=e.target.value;draw()}if(e.target.closest('#linhas')||e.target.id==='f-iva')soma()});
+document.addEventListener('change',e=>{if(e.target.id==='f-cliente')porPessoas();if(e.target.id==='f-tipo')porTipo()});
 document.addEventListener('change',e=>{const c=e.target.dataset?.move;if(c)mover(c,e.target.dataset.id,e.target.value)});
 document.addEventListener('change',e=>{if(e.target.id==='meses'){meses=+e.target.value;lembrar();draw()}const w=e.target.dataset?.tipo;if(w){tipoW[w]=e.target.value;lembrar();graficos()}});
 function fechaBusca(){$('#res').hidden=true;$('#busca').value=''}
 $('#busca').addEventListener('input',e=>{const q=low(e.target.value.trim()),R=[];$('#res').hidden=!q;if(!q)return;
-  for(const c of LISTAS)for(const o of all(c))if(low([o[COLS[c].nome],c==='clientes'?[o.contacto,o.email,o.telefone,o.nif].join(' '):nomeCli(o.cliente),o.numero].join(' ')).includes(q))R.push([c,o]);
+  for(const c of LISTAS)for(const o of all(c))if(low([o[COLS[c].nome],c==='clientes'?[o.contacto,o.email,o.telefone,o.nif,...pessoasDe(o).map(p=>p.n)].join(' '):nomeCli(o.cliente),o.numero].join(' ')).includes(q))R.push([c,o]);
   $('#res').innerHTML=R.length?R.slice(0,12).map(([c,o])=>`<button data-a="abrir" data-c="${c}" data-id="${esc(o.id)}">${esc(String(o[COLS[c].nome]).slice(0,80))}<small>${c==='clientes'?'Cliente':COLS[c].um[0].toUpperCase()+COLS[c].um.slice(1)+', '+esc(nomeCli(o.cliente))}</small></button>`).join('')+(R.length>12?`<p>Mais ${R.length-12}. Escreva mais para afinar.</p>`:''):'<p>Nada encontrado.</p>'});
 $('#busca').addEventListener('keydown',e=>{if(e.key==='Escape')fechaBusca();if(e.key==='Enter')$('#res button')?.click()});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.srch'))$('#res').hidden=true});

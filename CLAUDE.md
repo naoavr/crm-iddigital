@@ -17,6 +17,8 @@ Não mudar o nome nem a visibilidade do repositório: as instalações existente
 - Uma atualização nunca apaga, repõe nem semeia registos, e nunca escreve em `dados/`, exceto cópias de segurança.
 - Alterações à estrutura da base de dados: só com um passo novo no fim de `migracoes()`, em `app/base.php`. Nunca alterar um passo já publicado.
 - Não mudar o nome nem retirar coleções, campos ou estados já em uso. Campos novos são opcionais, e o código tem de abrir registos antigos sem eles.
+- Os dados demo (`app/demo.php`) só se criam a pedido do administrador, têm ids começados por `demo-` e retiram-se nas Definições. Nenhum registo real pode usar esse prefixo.
+- Um cliente sem `tipo` conta como empresa. A pessoa `principal` é o campo `contacto` do cliente; as outras estão em `pessoas`.
 - Definições novas em `dados/config.php` são opcionais e têm valor por omissão no código.
 - O código tem de correr em PHP 7.4 e em alojamento partilhado, sem Composer nem linha de comandos.
 - O repositório é público: nunca guardar aqui dados de clientes, exportações, IBAN ou palavras-passe.

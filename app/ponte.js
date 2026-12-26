@@ -90,6 +90,8 @@
   self.CRM.enviar = (para, assunto, texto) => pedir({ op: 'email', para, assunto, texto });
   self.CRM.novaVersao = () => pedir(null, '&atualizacao=1').then(r => r.nova);
 
+  self.CRM.demo = () => pedir(null, '&demo=1').then(r => r.registos);
+
   const tentar = () => ler().catch(() => {});
   tentar();
   setInterval(() => { if (!document.hidden) tentar(); }, 15000);

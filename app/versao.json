@@ -1,7 +1,9 @@
 {
-  "versao": "1.0.0",
+  "versao": "1.1.0",
   "php": "7.4.0",
   "notas": [
-    "Primeira versão completa em PHP e SQLite3."
+    "Clientes empresa ou particular, com várias pessoas por empresa.",
+    "Pessoa do cliente designada em cada tarefa, oportunidade, proposta, projeto e invoice.",
+    "Dados demo, que se criam e retiram nas Definições."
   ]
 }

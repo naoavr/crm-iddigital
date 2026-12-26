@@ -2,6 +2,7 @@
 // Conta, utilizadores, envio de e-mails, atualizações e cópias de segurança.
 
 require __DIR__ . '/atualizar.php';
+require __DIR__ . '/demo.php';
 
 (function () {
     $u = utilizador();
@@ -99,6 +100,18 @@ require __DIR__ . '/atualizar.php';
                         readfile($f);
                         unlink($f);
                         return;
+                    case 'demo_criar':
+                        criar_demo($eu);
+                        ir('?r=definicoes&ok=demo_criar#demo');
+                        return;
+                    case 'demo_retirar':
+                        $ficam = retirar_demo($eu);
+                        if ($ficam === 0) {
+                            ir('?r=definicoes&ok=demo_retirar#demo');
+                            return;
+                        }
+                        $ok = 'Dados demo retirados, exceto ' . $ficam . ($ficam === 1 ? ' cliente que tem' : ' clientes que têm') . ' registos seus. Mude esses registos para outro cliente, ou apague-os, e retire de novo.';
+                        break;
                     case 'procurar':
                         correr("DELETE FROM meta WHERE chave = 'atualizacao'");
                         $v = versao_remota();
@@ -115,7 +128,7 @@ require __DIR__ . '/atualizar.php';
         }
     }
 
-    $mensagens = ['senha' => 'Palavra-passe alterada.', 'criado' => 'Utilizador criado.', 'tirado' => 'Utilizador retirado.', 'smtp' => 'Definições de e-mail guardadas.', 'atualizado' => 'CRM atualizado para a versão ' . versao_local()['versao'] . '. Os dados mantiveram-se.'];
+    $mensagens = ['senha' => 'Palavra-passe alterada.', 'criado' => 'Utilizador criado.', 'tirado' => 'Utilizador retirado.', 'smtp' => 'Definições de e-mail guardadas.', 'demo_criar' => 'Dados demo criados. Abra o CRM para os ver.', 'demo_retirar' => 'Dados demo retirados. Os seus registos mantiveram-se.', 'atualizado' => 'CRM atualizado para a versão ' . versao_local()['versao'] . '. Os dados mantiveram-se.'];
     $ok = $ok ?: ($erro === '' && is_string($_GET['ok'] ?? null) ? ($mensagens[$_GET['ok']] ?? '') : '');
     $abre = function (string $a): string {
         return '<form method="post" action="?r=definicoes">' . campo_csrf() . '<input type="hidden" name="a" value="' . $a . '">';
@@ -134,6 +147,12 @@ require __DIR__ . '/atualizar.php';
         $H .= '<section><h2>Cópia de segurança</h2><p class="sub">Descarregue regularmente a base de dados completa. O ficheiro tem dados de clientes: guarde-o em lugar seguro.</p>' . $abre('copia') . '<button>Descarregar cópia</button></form>'
             . '<p class="erro" id="exposta" hidden>Este servidor deixa ler a pasta dados pela internet. Peça ao seu alojamento para bloquear o acesso a "dados".</p>'
             . (https() ? '' : aviso('Este endereço não usa HTTPS. Ative o certificado no seu alojamento.')) . '</section>';
+
+        $H .= '<section id="demo"><h2>Dados demo</h2>'
+            . (contar_demo() > 0
+                ? '<p class="sub">O CRM tem clientes e trabalhos demo, que também contam nos gráficos. Ao retirá-los, perde o que alterou neles. Os seus registos ficam, e o CRM guarda antes uma cópia dos dados.</p>' . $abre('demo_retirar') . '<button data-confirma="Carregue outra vez para retirar">Retirar dados demo</button></form>'
+                : '<p class="sub">Junta clientes, pessoas, projetos e invoices inventados, para experimentar o CRM. Pode retirá-los aqui quando quiser, sem tocar nos seus registos.</p>' . $abre('demo_criar') . '<button>Criar dados demo</button></form>')
+            . '</section>';
 
         $c = config()['smtp'] ?? ['servidor' => '', 'porta' => 465, 'seguranca' => 'ssl', 'utilizador' => '', 'senha' => '', 'nome' => '', 'remetente' => '', 'copia' => true];
         $H .= '<section><h2>Envio de e-mails</h2><p class="sub">Use os dados SMTP que o seu serviço de e-mail indica. Sem eles, o CRM abre a mensagem na sua aplicação de e-mail.</p>' . $abre('smtp')

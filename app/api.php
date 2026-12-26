@@ -26,6 +26,11 @@ function responder(array $r, int $estado = 200): void
             responder(['nova' => $u['admin'] ? versao_nova_em_cache() : null]);
             return;
         }
+        if (isset($_GET['demo'])) {
+            require __DIR__ . '/demo.php';
+            responder(['registos' => dados_demo()]);
+            return;
+        }
         $desde = max(0, (int) ($_GET['desde'] ?? 0));
         $L = linhas('SELECT colecao, id, dados, apagado, rev FROM registos WHERE rev > ? ORDER BY rev', [$desde]);
         $rev = $L ? end($L)['rev'] : $desde;
