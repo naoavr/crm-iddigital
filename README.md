@@ -14,3 +14,13 @@ Todo o código está em `index.html`, sem instalação nem dependências a compi
 Este repositório tem apenas código. Os registos dos clientes não estão aqui, e os nomes que aparecem no modo de exemplo são inventados.
 
 As invoices servem para pedir e controlar pagamentos e não substituem o documento fiscal.
+
+## Atualizações
+
+O GitHub é a origem do código. Cada alteração entra primeiro neste repositório e só depois é publicada no CRM do Claude, no mesmo endereço. O CRM não vai buscar o código ao GitHub sozinho: a publicação é um passo à parte, pedido ao Claude.
+
+Uma atualização substitui apenas o `index.html`. Ficam como estavam:
+
+- os registos (clientes, oportunidades, propostas, projetos, invoices, renovações e contactos);
+- a configuração da instalação, em "Dados da empresa";
+- as preferências de cada computador, como o tipo de gráficos e a aplicação de e-mail.
